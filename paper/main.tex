@@ -1,0 +1,840 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Cc}{C_c^\infty}\newcommand{\Hc}{H^2_c}
+\newcommand{\Th}{\Theta}\newcommand{\bp}{\beta_+}\newcommand{\bm}{\beta_-}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\dv}{\operatorname{div}}
+\newcommand{\Op}{\operatorname{Op}}\newcommand{\dist}{\operatorname{dist}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pa}{p_\alpha}\newcommand{\pb}{p_\beta}\newcommand{\pt}{p_\tau}\newcommand{\ptt}{\tilde p}
+\newcommand{\Mo}{M_{\!*}}\newcommand{\Q}{\mathcal Q}\newcommand{\st}{\vartheta}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}The quantum mixmaster universe has exactly one\\ evolution with a scalar field as clock}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the quantum theory of the diagonal Bianchi IX (mixmaster) universe with a massless scalar field $\varphi$ as clock. Its constraint is $-\partial_\varphi^2\Psi=\Theta\Psi$, where $\Theta=p_\alpha^2-p_+^2-p_-^2-e^{4\alpha}W(\beta)$ is a wave operator with an exponentially growing potential of no definite sign. We prove that $\Theta$ is essentially self-adjoint on smooth functions of compact support. In plain words: the equation alone fixes the evolution, and no boundary condition at the big bang or at infinite volume has to be added. The proof uses a function on phase space that controls the momentum and decreases along the classical motion at high momentum, and a pseudodifferential calculus along the orbits of one vector field, because the usual calculus breaks down in the channels of the potential. By the same method $\Theta$ is essentially self-adjoint for all diagonal Bianchi models of class A with negative cosmological constant, and for type IX with perfect fluids $p=w\rho$, $-1/3<w\le1$, as additional matter. For $-1\le w<-1/3$ both deficiency indices are infinite. Type IX was left open in an earlier paper of the author. The results concern homogeneous models with one clock, one lapse and one ordering. They do not say that the singularity is absent, and nothing is proved about the full theory.
+\end{abstract}
+
+\section{Result, meaning and limits}
+\subsection{The theorem}
+The mixmaster universe is the homogeneous universe whose space is a three-sphere with three different scale factors $e^{\alpha-2l_1}$, $e^{\alpha-2l_2}$, $e^{\alpha-2l_3}$, $l_1+l_2+l_3=0$. Charles Misner gave it its name \cite{MiP}, and Vladimir Belinskii, Isaak Khalatnikov and Evgeny Lifshitz found that its oscillations describe the generic approach to a singularity \cite{BKL}. In Misner's variables $e^{3\alpha}$ is the volume, and the point $\beta=(\bp,\bm)\in\R^2$ measures the anisotropy. Let $e_1,e_2,e_3$ be three unit vectors in the plane at angles of $120$ degrees and $l_i=\beta\cdot e_i$. With a massless scalar field $\varphi$ and without cosmological constant the quantum constraint is, in suitable units (Section \ref{sec:set}),
+\begin{equation}\label{wdw}
+-\frac{\partial^2\Psi}{\partial\varphi^2}=\Th\Psi,\qquad
+\Th=\pa^2-|\pb|^2-e^{4\alpha}W(\beta),\qquad W=\sum_{i=1}^3\bigl(e^{-8l_i}-2e^{4l_i}\bigr),
+\end{equation}
+where $p=-i\partial$. This is the Wheeler--DeWitt equation of the model, for the lapse $N\propto e^{3\alpha}$ and the Laplace--Beltrami ordering.
+
+\begin{theorem}\label{main}
+The operator $\Th=\pa^2-|\pb|^2-e^{4\alpha}W(\beta)$ on $\Cc(\R^3)$ is essentially self-adjoint in $L^2(\R^3,d\alpha\,d\bp\,d\bm)$.
+\end{theorem}
+
+\noindent\textbf{What this means.} A formula for $\Th$ on smooth functions of compact support is not yet a quantum theory. For a unitary evolution $e^{i\varphi\sqrt\Th}$ on the subspace where $\Th$ is positive one needs a self-adjoint operator. ``Essentially self-adjoint'' means that there is exactly one self-adjoint operator that agrees with the formula on these functions. So the constraint (\ref{wdw}) already contains the whole evolution in the clock $\varphi$. No boundary condition has to be chosen at the big bang ($\alpha\to-\infty$), at infinite volume ($\alpha\to\infty$) or far out in the three channels in which the universe can become arbitrarily anisotropic, and none can be chosen. This is not automatic: for Bianchi type VIII, where the only difference is the sign of some terms in $W$, infinitely many boundary conditions are possible \cite{C1}.
+
+\smallskip\noindent\textbf{What it does not mean.} The theorem concerns a homogeneous model with diagonal metrics, one clock, one lapse and one ordering. It does not say that the singularity is absent: in the simplest model, type I, the evolution is unique as well, and wave packets run into the bang. It says nothing about the full quantum theory of gravity, which has infinitely many degrees of freedom. More on this is in Section \ref{sec:mean}.
+
+\smallskip
+In the earlier paper \cite{C1} the author asked for which homogeneous models the constraint operator has exactly one self-adjoint extension. There the case of Theorem \ref{main} was left \emph{open}; only the classical motion and the rotationally symmetric model were treated. The proofs of Theorems \ref{main}, \ref{neg} and \ref{matter} (a) do not use \cite{C1}. Theorem \ref{matter} (b) uses a theorem of \cite{C1}, and the entries of Table \ref{tab} that are marked so are taken from there.
+
+\subsection{Two further results}
+The method gives more. A negative cosmological constant $\Lambda$ adds the term $-\lambda e^{6\alpha}$, $\lambda>0$, to the potential, and a perfect fluid with pressure $p=w\rho$ adds $\mu e^{3(1-w)\alpha}$, where $\mu>0$ is a constant proportional to the conserved amount of fluid.
+
+\begin{theorem}\label{neg}
+Let $\Lambda<0$. For each of the diagonal Bianchi models of class A (types I, II, VI$_0$, VII$_0$, VIII and IX) the constraint operator $\Th$ with the scalar field as clock is essentially self-adjoint on $\Cc(\R^3)$. This remains true if finitely many terms $\mu_je^{3(1-w_j)\alpha}$ with $-1<w_j\le1$ and real $\mu_j$ of either sign are added to the potential.
+\end{theorem}
+
+\begin{theorem}\label{matter}
+Let $M(\alpha)=\sum_j\mu_je^{k_j\alpha}$ be a finite sum with $\mu_j>0$ and $0\le k_j\le 6$, and let
+$
+\Th=\pa^2-|\pb|^2-e^{4\alpha}W(\beta)-M(\alpha)
+$
+on $\Cc(\R^3)$, with $W$ of type IX as in {\rm(\ref{wdw})}.
+\begin{enumerate}\itemsep1pt
+\item[(a)] If $k_j<4$ for all $j$, $\Th$ is essentially self-adjoint.
+\item[(b)] If $k_j>4$ for some $j$, both deficiency indices of $\Th$ are infinite.
+\end{enumerate}
+\end{theorem}
+With $k=3(1-w)$ the condition $k<4$ is $w>-1/3$. So dust ($w=0$), radiation ($w=1/3$) and stiff matter ($w=1$) do not disturb the uniqueness in type IX, and matter that violates the strong energy condition $\rho+3p\ge0$ destroys it. The case $w=-1/3$ exactly is not decided here for small $\mu$. The fluid is matter in these statements, and the scalar field is the clock. If a fluid with $w<1$ is itself used as the clock, the operator is a different one, and the answer is different: then both indices are infinite for all six types and the usual orderings \cite{C1}. (For $w=1$ the operator is $\Th$ again.)
+
+\begin{table}[t]\centering\small
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|l|l|l|l|}\hline
+Type & $\Lambda<0$ & $\Lambda=0$ & $\Lambda>0$\\\hline
+I, II, VI$_0$, VII$_0$ & exactly one (Theorem \ref{neg}) & exactly one \cite{C1} & infinite \cite{C1}\\
+VIII & exactly one (Theorem \ref{neg}) & infinite \cite{C1} & infinite \cite{C1}\\
+IX & exactly one (Theorem \ref{neg}) & \textbf{exactly one} (Theorem \ref{main}) & infinite \cite{C1}\\\hline
+\end{tabular}
+\caption{Self-adjoint extensions of the constraint operator for the diagonal Bianchi models of class A with a massless scalar field as clock and no other matter. ``Infinite'': both deficiency indices are infinite. For $\Lambda>0$ non-uniqueness in the flat isotropic model was shown by Paw{\l}owski and Ashtekar \cite{PA}.}\label{tab}
+\end{table}
+
+\begin{remark}\label{fields}
+The theorems hold in the same way for the constraint operator $\Th-p_\varphi^2$ on $\Cc(\R^4)$, and with several free massless scalar fields. After a Fourier transform in $\varphi$ a solution $\Psi\in L^2$ of $(\Th-p_\varphi^2)\Psi=z\Psi$ satisfies $\Th\Psi_k=(z+k^2)\Psi_k$ for almost every $k$ (test with a countable dense set of functions). The imaginary part of $z+k^2$ is that of $z$, so $\Psi_k=0$.
+\end{remark}
+
+\subsection{The idea}
+$\Th$ is a real operator, so its two deficiency indices are equal, and it suffices to exclude square integrable solutions of $\Th v=zv$ for one $z$ with $\im z<0$. Suppose that $f$ is a function on the classical phase space that tends to infinity with the momentum and does not increase along the classical motion. Let $B_A$ be the quantisation of $\chi(f/A)$, where $\chi$ is a cut-off function. Then $i[\Th,B_A]$ is nonnegative up to small errors, while $\ip v{i[\Th,B_A]v}=2\im z\,\ip v{B_Av}\to2\im z\norm v^2<0$ for $A\to\infty$. So $v=0$. Such functions $f$ are often called escape functions; the scheme goes back to the commutator methods of Nelson \cite{Ne}, of Faris and Lavine \cite{FL} and of Mourre \cite{Mo}. Since only one sign of $\im z$ is needed, $f$ has to work in one time direction only.
+
+For the mixmaster universe $f$ exists for the following reason. While the universe expands, its momentum may grow, because the walls of the potential push; but it grows more slowly than the rate $e^{2\alpha}$ set by the scaling of the potential. So $\log|p|-(2-\delta)\alpha$ falls if $\delta$ is small. The universe then turns around once and collapses, and during the collapse the momentum falls. This picture has to be true uniformly for all states of high momentum, also in the three channels, where the anisotropy is unbounded and the walls are weak. There it depends on one sign: along the axis of a channel $W\approx-4e^{-2b}$, where $b$ is the distance, and this term pushes the universe back. In type VIII the same term is $+4e^{-2b}$, and the universe is pushed out to infinite volume in a finite clock time.
+
+Two points need care on the quantum side. The potential grows exponentially, so the kernels of all operators have to be cut off at a finite distance. And in the channels the second derivative of the potential across the channel is not bounded by any power of the momentum; the usual pseudodifferential calculus is not valid. We therefore quantise only functions of $\alpha$, $\pa$, $\beta$ and of \emph{one} component of $\pb$, the one along a vector field $Y$ that points outwards. Along the orbits of $Y$ the potential is harmless. The motion across the orbits enters only through $p_y^2\ge0$ and through the positivity of a part of the potential.
+
+\subsection{Earlier work}
+Misner started the quantum theory of the model \cite{Mi}, and Michael Ryan developed the Hamiltonian method for homogeneous models \cite{Ry}. Vincent Moncrief and Ryan found exact solutions of the Wheeler--DeWitt equation of type IX \cite{MR}; Joseph Bae constructed further ones with a semiclassical method \cite{Bae}. Beverly Berger studied quantum chaos in the model \cite{Be}. Close to the singularity the walls become infinitely steep, and the wave function lives in a hyperbolic billiard: Axel Kleinschmidt, Michael Koehn and Hermann Nicolai analysed such quantum billiards in general and with supersymmetry \cite{KKN}, and Koehn followed wave packets in them \cite{Ko}; see also \cite{DHY}. In the billiard with sharp walls the potential is replaced by Dirichlet conditions, and the volume is treated as a time variable; the question of the present paper does not appear there. Herv\'e Bergeron, Ewa Czuchry, Jean-Pierre Gazeau and Przemys{\l}aw Ma{\l}kiewicz studied the spectrum of the anisotropy part $|\pb|^2+W$ at fixed volume \cite{BCGM}. Edward Wilson-Ewing formulated loop quantum cosmology for type IX \cite{WE}.
+
+Self-adjoint extensions in quantum cosmology were studied for isotropic models by Joshua Feinberg and Yoav Peleg \cite{FP}. Sridip Pal and Narayan Banerjee showed that anisotropic models with a fluid clock always have self-adjoint extensions, often more than one \cite{PB}. For the scalar clock Tomasz Paw{\l}owski and Abhay Ashtekar treated the flat isotropic universe with $\Lambda>0$ and showed that the extension is not unique \cite{PA}. Ashtekar, Ranjeet Tate and Claes Uggla separated the rotationally symmetric models \cite{ATU}. Xue-Feng Lin and Robert Wald proved that the classical universes of type IX with suitable matter recollapse \cite{LW}, which is the classical background of Theorems \ref{main} and \ref{matter}.
+
+On the mathematical side essential self-adjointness of wave operators and of operators of real principal type was proved by Andr\'as Vasy \cite{Va}, by Shu Nakamura and Kouichi Taira \cite{NT0,NT1,NT2} and by Qiuye Jia, Mikhail Molodyk and Ethan Sussman \cite{JMS} for operators that approach a simple model at infinity. These proofs rest on commutator estimates of the same kind. Yves Colin de Verdi\`ere and Corentin Le Bihan \cite{CL} asked for closed manifolds whether essential self-adjointness is equivalent to completeness of the classical motion. It is not in general \cite{RR,Ka,C2}, so completeness of the classical mixmaster motion alone would not prove Theorem \ref{main}. The channels of our potential resemble those of $x^2y^2$, for which Barry Simon showed that the zero-point energy across the channel closes it \cite{Si}. That mechanism is present here but does not suffice, and we do not use it (Section \ref{sec:stop}).
+
+We searched INSPIRE (works that cite \cite{Mi,MR,KKN,Ko,PB,PA}, titles with mixmaster, Bianchi IX, Wheeler--DeWitt or self-adjointness), zbMATH, DataCite, the repository \texttt{physics-commons} and the arXiv lists of December 2026 for spectral theory, mathematical physics, analysis of partial differential equations and general relativity, on 30 December 2026. We mostly read titles and abstracts only. We have not found a statement on the essential self-adjointness of (\ref{wdw}) for the full type IX model or of Theorems \ref{neg} and \ref{matter}. The search was limited, and we make no claim of priority.
+
+\section{Setting}\label{sec:set}
+\subsection{The constraint}\label{sec:con}
+We follow \cite{C1}. For the metric $-N^2dt^2+\sum_ie^{2x_i}\sigma_i^2$ with $d\sigma_1=-n_1\sigma_2\wedge\sigma_3$ and cyclic, $n_i\in\{0,1,-1\}$, put $x_i=\alpha-2l_i$. Einstein's equations with a massless scalar field, a cosmological constant $\Lambda$ and comoving fluids $\rho_j=\rho_{0j}e^{-3(1+w_j)\alpha}$ follow from a Hamiltonian constraint. For the lapse $N=12e^{3\alpha}$ ($8\pi G=c=\hbar=1$) and after a rescaling of $\varphi$ it is $p_\varphi^2=\pa^2-|\pb|^2-U$ with
+\[
+U=3e^{4\alpha}W(\beta)+12\Lambda e^{6\alpha}+12\sum_j\rho_{0j}e^{3(1-w_j)\alpha},\qquad
+W=\sum_in_i^2e^{-8l_i}-2\sum_{i}n_jn_ke^{4l_i},
+\]
+where $(i,j,k)$ runs through the cyclic permutations of $(1,2,3)$. The kinetic term belongs to a flat metric, whose volume is Lebesgue measure, and we quantise with $p=-i\partial$. A shift of $\alpha$ removes the factor $3$ and changes the other constants by positive factors. For type IX all $n_i=1$, and we obtain (\ref{wdw}). In all types $W$ is bounded below: if all $n_i$ are different from $0$, let $e^{-2l_1}$ be the largest of the numbers $\hat a_i=e^{-2l_i}$, whose product is $1$; then
+\[
+W=(\hat a_1^2-n_1n_2\hat a_2^2-n_1n_3\hat a_3^2)^2-4n_2n_3\,\hat a_2^2\hat a_3^2\ \ge\ -4/\hat a_1^2\ \ge-4 ,
+\]
+and if some $n_i=0$, $W$ is $0$ or a square.
+
+\subsection{The general form of the operators}
+All operators of this paper have the form
+\begin{equation}\label{gen}
+\Th=p^2+\tau(a,y)-|q|^2-V(a,y)\quad\text{on }\Cc(\R^{1+n}),\qquad p=-i\partial_a,\quad q=-i\partial_y,
+\end{equation}
+with smooth real functions $\tau\ge0$, $V\ge0$. The classical Hamiltonian is $H=p^2+\tau-|q|^2-V$, and we write $g'$ for the derivative of a function $g$ on phase space along the motion:
+\begin{equation}\label{flow}
+a'=2p,\qquad y'=-2q,\qquad p'=\partial_a(V-\tau),\qquad q'=\nabla_y(V-\tau).
+\end{equation}
+The inner product is linear in the second argument. $\Hc$ is the set of functions in $H^2(\R^{1+n})$ with compact support. By mollification $\Hc$ is contained in the domain of the closure of $\Th$.
+
+\begin{lemma}\label{one}
+Suppose that for one $z$ with $\im z<0$ the only $v\in L^2$ with $\Th v=zv$ in the sense of distributions is $v=0$. Then $\Th$ is essentially self-adjoint. If $\Th v=zv$, $v\in L^2$, and $T$ is a bounded symmetric operator with $Tv\in\Hc$, then
+\begin{equation}\label{id}
+2\im z\,\ip v{Tv}=i\bigl(\ip v{\Th Tv}-\ip{\Th Tv}v\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\Th$ commutes with complex conjugation, so its deficiency indices are equal, and the assumption says that one of them is $0$. For $\phi\in\Hc$ we have $\ip v{\Th\phi}=\bar z\ip v\phi$. With $\phi=Tv$ the right-hand side of (\ref{id}) is $i(\bar z-z)\ip v{Tv}$.
+\end{proof}
+
+\section{A calculus with cut kernels}\label{sec:calc}
+\subsection{Symbols}
+Let $d\in\{1,2\}$, $X=(X_1,\dots,X_d)\in\R^d$, with dual variables $P$. Let $\tau\ge0$ be a smooth function on $\R^d$ with
+\begin{equation}\label{tau}
+|\partial_X^j\tau|\le C_j(1+\tau)\quad\text{for all }j,\qquad\text{and put}\quad N(X,P)=\bigl(1+P_1^2+\tau(X)\bigr)^{1/2}.
+\end{equation}
+The function $\tau$ may grow exponentially. So $N$ changes by bounded factors if $X$ moves by a bounded distance, but not more is true. A positive function $M$ is an \emph{admissible weight} if
+\begin{equation}\label{adm}
+M(X,P)\le C\,M(X',P')\,(1+|P-P'|)^{C}\qquad\text{for }|X-X'|\le3 .
+\end{equation}
+$N$ is admissible, because $1+\tau(X)\le C(1+\tau(X'))$ by (\ref{tau}) and $\sqrt{1+p^2+\tau}\le\sqrt{1+p'^2+\tau}\,(1+|p-p'|)$. Products, sums and real powers of admissible weights are admissible, and so is a positive function $F(X)$ with $|\partial_XF|\le CF$. We write $a\in S(M)$ if $|\partial_X^j\partial_P^ka|\le C_{jk}M N^{-|k|}$ for all $j,k$. All statements below are uniform: constants and seminorms in the conclusions depend only on seminorms and constants in the assumptions.
+
+Fix an even function $\st\in\Cc(\R)$ with $\st=1$ near $0$ and support in $[-\frac12,\frac12]$. For $a\in S(M)$ let $\Op(a)$ be the operator with the kernel
+\begin{equation}\label{weyl}
+(2\pi)^{-d}\int e^{i(X-X')\cdot P}a\bigl(\tfrac{X+X'}2,P\bigr)dP\ \prod_{i}\st(X_i-X_i') .
+\end{equation}
+Without the last factor this is Weyl quantisation. The kernel is smooth for $X\ne X'$. More generally, an operator whose kernel vanishes for $|X-X'|>10$ has a Weyl symbol, and we say that it \emph{has a symbol in $S(M)$} if its Weyl symbol is in $S(M)$. All products of operators that occur below have kernels of this kind, and we do not mention this again. (In (\ref{adm}) the number $3$ can be replaced by any other one, with another $C$.)
+
+\begin{lemma}\label{calc}
+Let $a\in S(M)$, $a'\in S(M')$.
+\begin{enumerate}\itemsep1pt
+\item[(i)] The Weyl symbol of $\Op(a)$ differs from $a$ by an element of $S(MN^{-k})$, for every $k$. If $a$ is real, $\Op(a)$ is symmetric. Operators with a symbol in $S(1)$ are bounded on $L^2(\R^d)$.
+\item[(ii)] If $C,C'$ have symbols $c\in S(M)$, $c'\in S(M')$ then $CC'$ has the symbol $cc'+\frac1{2i}\{c,c'\}$ modulo $S(MM'N^{-2})$, where $\{c,c'\}=\partial_Pc\cdot\partial_Xc'-\partial_Xc\cdot\partial_Pc'$, and $[C,C']$ has the symbol $-i\{c,c'\}$ modulo $S(MM'N^{-3})$.
+\item[(iii)] Let $F>0$ be a function of $X$ with $|\partial_X^jF|\le C_jF$ for all $j$. If $C$ has a symbol $c\in S(M)$, then $FCF^{-1}$ has a symbol in $S(M)$ that differs from $c$ by an element of $S(MN^{-1})$, and an operator with symbol $F^2c$ is of the form $F\tilde CF$ with a symbol $\tilde c\in S(M)$ of $\tilde C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Localisation.} Let $\sum_\nu\psi_\nu(X)^2=1$ be a partition of unity, $\nu\in(\frac12\mathbb Z)^d$, $\psi_\nu(X)=\psi_0(X-\nu)$ up to a factor with bounded derivatives, supported in $|X-\nu|\le1$. Since kernels have finite range, near $\nu$ only the values of the symbols for $|X-\nu|\le20$ matter, and there we may replace $\tau(X)$ by the constant $\tau(\nu)$ and $M(X,P)$ by $M(\nu,P)$, at the price of constants that do not depend on $\nu$. After multiplication with a cut-off function in $X$ the symbols belong to the classes of the metric $dX^2+dP^2/N_\nu(P)^2$, $N_\nu(P)^2=1+P_1^2+\tau(\nu)$. This metric does not depend on $X$, and $N_\nu(P)\le N_\nu(P')+|P-P'|$, so it is slowly varying and temperate on the whole space, uniformly in $\nu$. For such metrics the composition formulas and the boundedness of $S(1)$ are standard \cite[Section 18.5]{Ho}. A family of operators with finite range that is bounded near each $\nu$ is bounded.
+
+\emph{(i)} The factor $\st$ replaces $a$ by its convolution in $P$ with a function whose integral is $1$ and all of whose moments vanish, because $\st=1$ near $0$. Symmetry is clear from (\ref{weyl}). \emph{(iii)} The kernel of $FCF^{-1}$ is that of $C$ times $F(X)/F(X')$, a smooth function with bounded derivatives for $|X-X'|\le10$ that is $1$ for $X=X'$. A factor $X-X'$ in a kernel is a derivative $\partial_P$ of the symbol, so it gains $N^{-1}$. The second statement is similar, with $F(\frac{X+X'}2)^2/(F(X)F(X'))$.
+\end{proof}
+
+\begin{lemma}[sharp G{\aa}rding inequality]\label{gard}
+Let $M_0,\dots,M_r$ be admissible weights and $a=(a_{jk})$ a real symmetric matrix with $a_{jk}\in S(M_jM_k)$ which is nonnegative at every point. Then there are $r_{jk}\in S(M_jM_kN^{-1})$ with
+\[
+\sum_{jk}\ip{u_j}{\Op(a_{jk})u_k}\ \ge\ \sum_{jk}\ip{u_j}{\Op(r_{jk})u_k}\qquad\text{for all }u_0,\dots,u_r\in\Cc(\R^d).
+\]
+If the $a_{jk}$ vanish for $|P_1|\ge\Lambda$ with some $\Lambda$, and $M_j\le C(1+|P|)$ for $X$ near a closed set $K$, the inequality holds for all $u_j\in H^1(\R^d)$ that vanish outside $K$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: partition.} The identity $\sum_\nu\psi_\nu(X)\psi_\nu(X')=1-\frac12\sum_\nu(\psi_\nu(X)-\psi_\nu(X'))^2$ gives
+\begin{equation}\label{ims}
+\Op(a)=\sum_\nu\psi_\nu\Op(a)\psi_\nu+\Op(r^{(1)}),\qquad r^{(1)}_{jk}\in S(M_jM_kN^{-2}),
+\end{equation}
+up to operators with symbols in $S(M_jM_kN^{-k'})$ for all $k'$, because the last sum has the form $\sum_{il}(X-X')_i(X-X')_le_{il}(X,X')$ with smooth bounded $e_{il}$, and each factor $X-X'$ is a derivative $\partial_P$. In $\psi_\nu\Op(a)\psi_\nu$ we may replace $a$ by $a_\nu=\zeta(X-\nu)a$, where $\zeta\in\Cc$ is $1$ for $|X|\le2$. Now $a_\nu$ is a nonnegative matrix in the uniform classes with the weights $M_j(\nu,P)$ and $N_\nu(P)$. In Step 2 we omit the index $\nu$, so that $N=N(P)$, $M_j=M_j(P)$.
+
+\emph{Step 2: wave packets.} Let $g\in\Cc(\R^d)$ be even and real with support in $|X|\le\frac18$ and $\int g^2=1$. For $(X_0,P_0)\in\R^{2d}$ put $N_0=N(P_0)$ and
+\[
+\phi_{X_0,P_0}(X)=N_0^{d/4}g\bigl(N_0^{1/2}(X-X_0)\bigr)e^{iP_0\cdot X},\qquad \hat u(X_0,P_0)=\ip{\phi_{X_0,P_0}}u .
+\]
+The quadratic form $(2\pi)^{-d}\sum_{jk}\int a_{jk}(X_0,P_0)\overline{\hat u_j}\,\hat u_k\,dX_0dP_0$ is nonnegative. It belongs to operators with the Weyl symbols
+\[
+b_{jk}(X,P)=\int a_{jk}(X_0,P_0)\,w\bigl(N_0^{1/2}(X-X_0),N_0^{-1/2}(P-P_0)\bigr)dX_0dP_0 ,
+\]
+where $w$ is $(2\pi)^{-d}$ times the Wigner function of $g$. It is smooth, has compact support in the variable $x$, decreases rapidly in the variable $\pi$, satisfies $\int w\,dx\,d\pi=1$ and is even: $w(-x,-\pi)=w(x,\pi)$. We claim that $b_{jk}-a_{jk}\in S(M_jM_kN^{-1})$. Substitute $P_0=P-N(P)^{1/2}\pi$ and $X_0=X-N_0^{-1/2}x$. For $|P-P_0|\ge N(P)/2$ the rapid decrease of $w$ beats the polynomial growth in (\ref{adm}). For $|P-P_0|\le N(P)/2$ we have $N_0=N-N^{1/2}\,\partial_PN\cdot\pi+O(|\pi|^2)$. So the integration measure times $w$ is $\bigl(w(x,\pi)+N^{-1/2}w_1(x,\pi)+O(N^{-1})\bigr)dx\,d\pi$ with an odd function $w_1$ of $(x,\pi)$ and rapidly decreasing remainders. The function $a_{jk}(X_0,P_0)$ is $a_{jk}(X,P)$ minus $N^{-1/2}x\cdot\partial_Xa_{jk}+N^{1/2}\pi\cdot\partial_Pa_{jk}$, which is odd in $(x,\pi)$ and of size $M_jM_kN^{-1/2}$, up to an error of size $M_jM_kN^{-1}$. In the product all terms of size $M_jM_kN^{-1/2}$ are odd and integrate to $0$. The derivatives of $b_{jk}-a_{jk}$ are treated in the same way.
+
+\emph{Step 3: sum.} By Step 2 the sum of the forms of $\psi_\nu\Op(a_\nu)\psi_\nu$ is bounded below by that of $\psi_\nu\Op(r_\nu)\psi_\nu$ with uniform $r_\nu$ in the classes $S(M_jM_kN^{-1})$; at most a fixed number of the $\psi_\nu$ overlap, so the sum over $\nu$ is an operator with a symbol in the same class. Under the assumptions of the last sentence of the lemma both sides are continuous in $H^1$ on functions that vanish outside $K$, and the inequality follows by approximation.
+\end{proof}
+
+\subsection{Weights in one variable}
+Let now $a\in\R$ be one real variable with dual variable $p$, and let $\tau=\tau(a,y)$ depend on a parameter $y$, with (\ref{tau}) uniformly in $y$. For $0<\varepsilon\le1$ put
+\[
+N_\varepsilon=(\varepsilon^{-2}+p^2+\tau)^{1/2}\ \ge\ \varepsilon^{-1},\qquad N\le N_\varepsilon\le\varepsilon^{-1}N .
+\]
+The calculus holds with $N_\varepsilon$ in place of $N$, uniformly in $\varepsilon$, and there a factor $N_\varepsilon^{-1}$ is a factor $\varepsilon$. Fix constants $C_j$ and let $\Phi$ be the set of smooth functions $\phi:[1,\infty)\to(0,1]$ with $|(s\frac d{ds})^j\phi(s)|\le C_j\phi(s)$. Examples are $s^{-1}$ and $s^{-1}(1+\rho s^2)^{-1}$, $0\le\rho\le1$. For $\phi\in\Phi$ let $S_\phi$ be the operator $\Op(\phi(N_\varepsilon))$ in the variable $a$. It multiplies nothing in $y$, so it commutes with functions of $y$.
+
+The next lemma replaces an exact inverse of $S_\phi$. It is needed because $V$ is not controlled by any power of $N$: a remainder that is small in powers of $N^{-1}$ but still contains $V$ could not be estimated.
+
+\begin{lemma}\label{weights}
+There is $\varepsilon_0>0$, depending only on the constants, such that for $\varepsilon\le\varepsilon_0$ and $\phi,\phi'\in\Phi$ the following holds with a constant $K$ that does not depend on $\varepsilon$, $\phi$, $\phi'$ if the seminorms are taken with respect to $N_\varepsilon$.
+\begin{enumerate}\itemsep1pt
+\item[(i)] If $C$ has a symbol in $S(\phi(N_\varepsilon)\phi'(N_\varepsilon))$, then $|\ip u{Cu'}|\le K\norm{S_\phi u}\norm{S_{\phi'}u'}$ for $u,u'\in L^2$. If the symbol is in $S(\phi'(N_\varepsilon))$, then $\norm{Cu'}\le K\norm{S_{\phi'}u'}$. If it is in $S(\phi'(N_\varepsilon)N_\varepsilon^{-1})$, then $\norm{Cu'}\le K\varepsilon\norm{S_{\phi'}u'}$.
+\item[(ii)] $\norm{S_\phi e^{ka}u}\le2\norm{e^{ka}S_\phi u}$ for $|k|\le6$ and $u\in L^2$ with compact support.
+\end{enumerate}
+In (i) $C$ may also be an operator in $a$ and one more variable $s$, with a symbol that depends on $(a,s;p,p_s)$, where $\tau$ depends on $(a,s)$ and satisfies {\rm(\ref{tau})}.
+\end{lemma}
+\begin{proof}
+Assume that $\phi,\phi'$ are also bounded below by a positive constant; this constant does not enter the estimates. Let $Q_\phi=\Op(1/\phi(N_\varepsilon))$. The Poisson bracket of two functions of $N_\varepsilon$ vanishes, so by Lemma \ref{calc} $S_\phi Q_\phi=1+\varepsilon E$ and $Q_\phi S_\phi=1+\varepsilon\tilde E$ with bounded operators $E,\tilde E$ of finite range and norms independent of $\varepsilon,\phi$. For small $\varepsilon$ both are invertible, hence $S_\phi$ is invertible on $L^2$ and
+\[
+S_\phi^{-1}=Q_\phi(1+\varepsilon E)^{-1}=(1+\varepsilon\tilde E)^{-1}Q_\phi .
+\]
+For $C$ as in (i) we get $C=S_\phi BS_{\phi'}$ with $B=(1+\varepsilon\tilde E)^{-1}\,Q_\phi CQ_{\phi'}\,(1+\varepsilon E')^{-1}$, and $Q_\phi CQ_{\phi'}$ has a symbol in $S(1)$. This gives the first statement; the others are proved in the same way. For (ii) let $S^{(k)}=e^{-ka}S_\phi e^{ka}$. By Lemma \ref{calc} (iii) $S^{(k)}-S_\phi$ has a symbol in $S(\phi N_\varepsilon^{-1})$. We have
+\[
+S_\phi e^{ka}u=e^{ka}S^{(k)}u=e^{ka}S_\phi u+\bigl[e^{ka}(S^{(k)}-S_\phi)Q_\phi e^{-ka}\bigr]\bigl(1+\varepsilon\,e^{ka}Ee^{-ka}\bigr)^{-1}e^{ka}S_\phi u .
+\]
+The operators $e^{ka}Ee^{-ka}$ are bounded, since $E$ has finite range, and the square bracket has norm at most $C\varepsilon$. Finally, for general $\phi$ apply the result to $\phi+\eta$, $\eta\in(0,1]$ (with $2C_j$ and the bound $2$ instead of $1$), and let $\eta\to0$: $S_{\phi+\eta}=S_\phi+\eta$, and $S(\phi)\subset S(\phi+\eta)$.
+\end{proof}
+From now on $\varepsilon\le\varepsilon_0$ is fixed, and
+\begin{equation}\label{S}
+S=\Op(N_\varepsilon^{-1}),\qquad Z_\rho=\Op\bigl((1+\rho N_\varepsilon^2)^{-2}\bigr)\quad(0<\rho\le1).
+\end{equation}
+Both act in $a$ only. For fixed $\varepsilon$ the classes defined by $N$ and $N_\varepsilon$ are the same.
+
+\section{From an escape function to uniqueness}\label{sec:prop}
+\subsection{Assumptions}\label{sec:ass}
+Let $\Th=p^2+\tau-|q|^2-V$ be as in (\ref{gen}) with the following properties.
+\begin{itemize}\itemsep1pt
+\item[(H1)] $\tau\ge0$ is smooth and $|\partial^j_{(a,y)}\tau|\le C_j(1+\tau)$ for all $j$.
+\item[(H2)] $V=\sum_iV_i$ is a finite sum, $V_i=e^{k_ia}w_i(y)$ with $0\le k_i\le6$ and smooth functions $w_i\ge0$.
+\item[(H3)] $Y$ is a smooth vector field on $\R^n$. Either $Y=0$; or $n=2$, $Y=\nabla m$, all derivatives of $m$ of order $\ge1$ are bounded, $|Y|\le1$, $m\to\infty$ at infinity, $Y$ vanishes only at one point, all other orbits of $Y$ run from this point to infinity, and $|(Y\cdot\nabla)^jw_i|\le C_jw_i$ for all $j$.
+\end{itemize}
+Nothing is assumed about the size of the derivatives of $w_i$ across the orbits of $Y$. If $Y=0$, nothing is assumed about derivatives of $w_i$ at all. In the second case we write
+\[
+\pt=Y\cdot q,\qquad m_{jk}=\partial_j\partial_km ,
+\]
+so that along the classical motion $\pt'=Y\cdot\nabla(V-\tau)-2\sum q_jm_{jk}q_k$.
+
+\emph{Orbit calculus.} Let $Y=\nabla m\ne0$. The orbits are lines, because $m$ increases along them. $X_Y=\frac12(Y\cdot q+q\cdot Y)$ generates the unitary group $e^{i\sigma X_Y}$ on $L^2(\R^2)$ of the flow of $Y$. For a function $b(a,y;p,\pt)$ let
+\begin{equation}\label{op}
+\Op(b)=\frac1{(2\pi)^2}\int\!\!\int E_{\xi\sigma}\,\hat b(\cdot\,;\xi,\sigma)\,E_{\xi\sigma}\,d\xi\,d\sigma,\qquad E_{\xi\sigma}=e^{\frac i2(\xi p+\sigma X_Y)},
+\end{equation}
+where $\hat b=\st(\xi)\st(\sigma)\int be^{-i(\xi p+\sigma\pt)}dp\,d\pt$.
+With the flow time $s$ and a label of the orbits as coordinates on $\R^2\setminus\{0\}$ and with the square root of the Jacobian, $L^2(\R^3)$ becomes a direct integral over the orbits of the spaces $L^2(\R^2,da\,ds)$, $X_Y$ becomes $-i\partial_s$, and $\Op(b)$ becomes (\ref{weyl}) with $d=2$, $X=(a,s)$, $\partial_s=Y\cdot\nabla$. So the results of Section \ref{sec:calc} apply on each orbit, uniformly. If $Y=0$, we use functions $b(a,y;p)$ and the calculus in the variable $a$, with $y$ as a parameter. In both cases
+\begin{equation}\label{Mstar}
+N=(1+p^2+\tau)^{1/2}\qquad\text{and}\qquad \Mo=1+(\pt^2+V)N^{-2}
+\end{equation}
+are admissible weights ($\pt=0$ if $Y=0$); $V_i$ changes by bounded factors along the orbits by (H3).
+
+We write $b\in S(M)$ if the derivatives along the orbits, $\partial_a$, $Y\cdot\nabla$, $\partial_p$, $\partial_{\pt}$, are bounded as in Section \ref{sec:calc}, and $b\in\bar S(M)$ if this holds for $\partial_a$ and \emph{all} derivatives $\partial_y$. For a number $\kappa>0$ the statement ``$\partial b\in\kappa\bar S(1)$'' means that $\partial_ab,\partial_yb\in\kappa\bar S(1)$ and $\partial_pb,\partial_{\pt}b\in\kappa\bar S(N^{-1})$.
+
+\subsection{The a priori bound}
+For functions $u\in L^2$ put
+\[
+\Q(u)=\norm u^2+\sum_j\norm{q_jSu}^2+\sum_i\norm{V_i^{1/2}Su}^2\le\infty .
+\]
+\begin{lemma}\label{apriori}
+Let $v\in L^2$, $\Th v=zv$. Let $r$ be a smooth function on $\R^{1+n}$ with $0\le r\le1$ and bounded derivatives. Then $\Q(rv)\le C\norm{1_{r}v}^2$, where $1_r$ is the characteristic function of the $1$-neighbourhood of $\supp r$, and $C$ depends only on $z$, the constants in {\rm(H1)}, the $k_i$ and the bounds for the derivatives of $r$.
+\end{lemma}
+\begin{proof}
+By exhaustion we may assume that $r$ has compact support. Let $S_\rho=S_\phi$ with $\phi(s)=s^{-1}(1+\rho s^2)^{-1}$, $0<\rho\le1$, and $\psi=S_\rho rv$. All constants will be independent of $\rho$. $\psi$ has compact support and $(p^2+\tau)\psi\in L^2$.
+
+\emph{Regularity.} Let $C$ be an operator in $a$ with compact support in $(a,y)$ and a symbol in $\bar S(N^{-2})$, and let $C_j$ have the symbol $\partial_{y_j}c$. The equation gives $\Delta_yv=(z+V-\tau-p^2)v$, so
+\begin{equation}\label{reg}
+\Delta_y(Cv)=C(z+V-\tau-p^2)v+2\sum_j\partial_{y_j}(C_jv)-\sum_jC_{jj}v .
+\end{equation}
+The first and the last term are in $L^2$, and $C_jv\in L^2$. So $\nabla_yCv\in L^2$. If the symbol is in $\bar S(N^{-4})$, the $C_jv$ have the same property, the right-hand side is in $L^2$, and $Cv\in\Hc$. In particular $\nabla_y\psi\in L^2$.
+
+\emph{The estimate.} From $|q|^2+V=p^2+\tau-\Th$ we get
+\[
+\mathcal E:=\norm{q\psi}^2+\norm{V^{1/2}\psi}^2=\ip\psi{(p^2+\tau)\psi}-\re\ip\psi{\Th\psi},\quad
+\Th\psi=z\psi+S_\rho[\Th,r]v+[\Th,S_\rho]rv .
+\]
+Here $\Th\psi\in L^2+\nabla_yL^2$ is paired with $\psi$. The first term is at most $C\norm{rv}^2$. Next, $[\Th,r]=-2i(\partial_ar)p-(\partial_a^2r)+2i\nabla_yr\cdot q+\Delta_yr$. Since $S_\rho(\partial_ar)p$ is bounded and $S_\rho q_j=q_jS_\rho-[q_j,S_\rho]$ with bounded commutator, $|\ip\psi{S_\rho[\Th,r]v}|\le C(\norm\psi+\norm{q\psi})\norm{1_rv}$. The commutator $[p^2+\tau,S_\rho]$ has a symbol in $S(1)$. With $G_j=[q_j,S_\rho]=-i\Op(\partial_{y_j}\phi(N_\varepsilon))$, which is bounded together with $[q_j,G_j]$ by (H1), $[|q|^2,S_\rho]=\sum_j(q_jG_j+G_jq_j)$, so this term is at most $C(\norm\psi+\norm{q\psi})\norm{rv}$. Finally
+\[
+\ip\psi{[V_i,S_\rho]rv}=\ip{V_i^{1/2}\psi}{D_i\,V_i^{1/2}rv},\qquad D_i=e^{k_ia/2}S_\rho e^{-k_ia/2}-e^{-k_ia/2}S_\rho e^{k_ia/2} ,
+\]
+because $w_i(y)$ commutes with $S_\rho$. By Lemma \ref{calc} (iii) $D_i$ has a symbol in $S(\phi N_\varepsilon^{-1})$, so by Lemma \ref{weights}
+\[
+\norm{D_iV_i^{1/2}rv}\le K\varepsilon\,\norm{S_\rho e^{k_ia/2}w_i^{1/2}rv}\le2K\varepsilon\norm{V_i^{1/2}\psi} .
+\]
+Together $\mathcal E\le C\norm{1_rv}^2+C\mathcal E^{1/2}\norm{1_rv}+2K\varepsilon\mathcal E$. Since $\varepsilon$ is small, $\mathcal E\le C\norm{1_rv}^2$. For $\rho\to0$ we have $S_\rho rv\to Srv$ in $L^2$, and the bound for $\Q(rv)$ follows.
+\end{proof}
+
+\subsection{Forms controlled by the a priori bound}
+\begin{lemma}\label{small}
+Let $w\in L^2$ have compact support, $\Q(w)<\infty$ and $u=Z_\rho w\in\Hc$. The absolute values of
+\begin{equation}\label{forms}
+\ip u{\Op(c)u},\ c\in S(\Mo);\qquad \ip{q_ju}{\Op(c)u},\ c\in S(\Mo^{1/2}N^{-1});\qquad \ip{q_ju}{\Op(c)q_ku},\ c\in S(N^{-2})
+\end{equation}
+are at most $K\Q(w)$, where $K$ depends only on the seminorms of $c$, not on $\rho$. If $c$ vanishes for $(a,y)\notin G$, one may replace $w$ by $rw$ on the right, if $r=1$ on the $2$-neighbourhood of $G$.
+\end{lemma}
+\begin{proof}
+We have $\norm{Sq_jw}\le\norm{q_jSw}+C\norm w$ and by Lemma \ref{weights} (ii) $\norm{SV_i^{1/2}w}\le2\norm{V_i^{1/2}Sw}$. Moreover $q_jZ_\rho=Z_\rho q_j+[q_j,Z_\rho]$ and $V_i^{1/2}Z_\rho=\tilde Z_iV_i^{1/2}$ where $[q_j,Z_\rho]$ and $\tilde Z_i$ have symbols in $S(1)$, uniformly in $\rho$, by (H1) and Lemma \ref{calc} (iii).
+
+\emph{Third form.} It equals $\ip{q_jw}{Z_\rho\Op(c)Z_\rho q_kw}$ plus terms with $[q_j,Z_\rho]$. By Lemma \ref{weights} (i) with $\phi=\phi'=1/s$ it is at most $K(\norm{Sq_jw}+\norm w)(\norm{Sq_kw}+\norm w)$. (For the distributions $q_jw$ approximate by mollification in $y$.)
+
+\emph{The other forms.} $\Mo=1+\pt^2N^{-2}+\sum_iV_iN^{-2}$. Hence $c\in S(\Mo)$ is a sum $c_0+\pt^2c_1+\sum_iV_ic_{2,i}$ with $c_0=c/\Mo\in S(1)$ and $c_1=c_{2,i}=c/(N^2\Mo)\in S(N^{-2})$. The operator $\Op(\pt^2c_1)$ equals $X_Y\Op(c_1)X_Y$ up to an operator with a symbol in $S(1)$, and $X_Y=\sum_jY_jq_j-\frac i2\dv Y$, so this is of the third kind. By Lemma \ref{calc} (iii) with $F=V_i^{1/2}$ we have $\Op(V_ic_{2,i})=V_i^{1/2}\tilde CV_i^{1/2}$ \emph{exactly}, with a symbol of $\tilde C$ in $S(N^{-2})$ (if $Y=0$ then $w_i(y)$ is a constant on the orbits, which may be zero, and only $F=e^{k_ia/2}$ is needed). By Lemma \ref{weights} (i) this form is at most $K\norm{SV_i^{1/2}w}^2$. For the second form write $c=\sum_lm_l\,(m_lc/\Mo)$ with $m_l\in\{1,\pt/N,V_i^{1/2}/N\}$, $\sum m_l^2=\Mo$, and proceed in the same way. The last statement holds because all kernels have range at most $1$.
+\end{proof}
+In the sequel $\mathcal R_\kappa[u]$ denotes different finite sums of the forms (\ref{forms}) and their complex conjugates, whose symbols are bounded by $\kappa$ times constants in the classes given there. So $|\mathcal R_\kappa[Z_\rho w]|\le K\kappa\,\Q(w)$.
+
+\subsection{Commutators}
+\begin{lemma}\label{comm}
+Let $b\in\bar S(1)$ be real, $b=0$ for $N\ge\Lambda$, and $\partial b\in\kappa\bar S(1)$. Let $c\in\kappa\bar S(N^{-1})$ be real, $c=0$ for $N\ge\Lambda$. For $u\in\Hc$
+\begin{align}
+\ip u{i[\Th,\Op(b)]u}&=\ip u{\Op(b_0)u}-2\re\sum_j\ip{q_ju}{\Op(\partial_{y_j}b)u}\notag\\&\quad-2\sum_{jk}\ip{q_ju}{\Op(m_{jk}\partial_{\pt}b)q_ku}+\mathcal R_\kappa[u],\label{c1}\\
+b_0&=2p\,\partial_ab+\partial_a(V-\tau)\,\partial_pb+(Y\cdot\nabla(V-\tau))\,\partial_{\pt}b ,\notag\\
+\re\ip{\Op(c)u}{\Th u}&=\ip u{\Op(c\,(p^2+\tau-V))u}-\sum_j\ip{q_ju}{\Op(c)q_ju}+\mathcal R_\kappa[u].\label{c2}
+\end{align}
+The symbols in $\mathcal R_\kappa$ in {\rm(\ref{c1})} are supported where $\partial b\ne0$, up to a neighbourhood in $p,\pt$ with rapidly decreasing weight.
+\end{lemma}
+Since $b'=b_0-2\sum q_j\partial_{y_j}b-2\sum m_{jk}q_jq_k\partial_{\pt}b$ by (\ref{flow}), the right-hand side of (\ref{c1}) is a quantisation of the derivative $b'$ along the classical motion, and that of (\ref{c2}) is one of $cH$.
+\begin{proof}
+\emph{(\ref{c1})}. $p$ commutes with $E_{\xi\sigma}$ and $[p,\hat b]=-i\partial_a\hat b$, so $i[p^2,\Op(b)]=p\Op(\partial_ab)+\Op(\partial_ab)p$, which is $\Op(2p\,\partial_ab)$ up to an operator with symbol in $\kappa S(N^{-k})$ for all $k$.
+
+Let $g=V-\tau$. On an orbit the kernel of $i[-g,\Op(b)]$ is $-i(g(X)-g(X'))$ times the kernel of $\Op(b)$, and
+\[
+g(X)-g(X')=(X-X')\cdot\partial_Xg\bigl(\tfrac{X+X'}2\bigr)+\sum_{|j|=3}(X-X')^jg_j(X,X')
+\]
+with $|g_j|\le C(1+\tau+V)$ at the midpoint, by (H1) and (H3). A factor $X-X'$ in the kernel is a factor $i\partial_P$ for the symbol. The leading term is $\Op(\partial_Pb\cdot\partial_Xg)$. The rest has a symbol in $\kappa S((1+\tau+V)N^{-3})\subset\kappa S(\Mo)$.
+
+For $|q|^2$ we use $E_{\xi\sigma}^{-1}q_jE_{\xi\sigma}=q_j+\frac\sigma2\cdot\frac12\sum_k(m_{jk}q_k+q_km_{jk})+\sigma^2L_{j\sigma}$, where $L_{j\sigma}$ is a differential operator in $y$ of order one with smooth bounded coefficients: the flow of $Y$ is smooth with bounded derivatives for $|\sigma|\le1$, and $[Y_k,q_j]=im_{jk}$. The same holds for $E_{\xi\sigma}q_jE_{\xi\sigma}^{-1}$ with $-\sigma$. A factor $\sigma$ at $\hat b$ is a derivative $-i\partial_{\pt}$ of the symbol. Hence
+\begin{equation}\label{qj}
+[q_j,\Op(b)]=-i\Op(\partial_{y_j}b)-i\sum_kq_k\Op(m_{jk}\partial_{\pt}b)+\sum_kq_k\Op(e_{jk})+\Op(e_j),
+\end{equation}
+$e_{jk}\in\kappa\bar S(N^{-2})$, $e_j\in\kappa\bar S(N^{-1})$. Inserting this into $-i[|q|^2,\Op(b)]=-i\sum_j(q_j[q_j,\Op(b)]+[q_j,\Op(b)]q_j)$ and moving $q_k$ with (\ref{qj}) once more gives the second and the third term of (\ref{c1}) and forms $\mathcal R_\kappa$. If $Y=0$, only the $-i\Op(\partial_{y_j}b)$ is present.
+
+\emph{(\ref{c2})}. $\frac12(p^2\Op(c)+\Op(c)p^2)$ has the symbol $cp^2-\frac14\partial_a^2c$ up to rapidly decreasing terms. The kernel of $\frac12(g\Op(c)+\Op(c)g)$ contains $\frac12(g(X)+g(X'))$, which is $g$ at the midpoint up to $O((1+\tau+V)|X-X'|^2)$, and the rest has a symbol in $\kappa S((1+\tau+V)N^{-3})$. Finally $\frac12(q_j^2\Op(c)+\Op(c)q_j^2)=q_j\Op(c)q_j+\frac12[q_j,[q_j,\Op(c)]]$, and by (\ref{qj}) for $c$ the double commutator is of the form $\mathcal R_\kappa$.
+\end{proof}
+
+\subsection{The proposition}
+Let $\theta_1=\theta_1(N/C_1)$ be a smooth function with $\theta_1=1$ for $N\le C_1$ and $\theta_1=0$ for $N\ge2C_1$. On $\R^n$ let $\zeta_l\ge0$ be finitely many smooth functions with bounded derivatives, $\sum\zeta_l=1$, and suppose that on a neighbourhood of $\supp\zeta_l$ there are vector fields $e_i^{(l)}$, $g^{(l)}$, bounded with all derivatives, such that
+\begin{equation}\label{frame}
+q=\sum_ie_i^{(l)}\,\Pi_i+g^{(l)}\,\pt,\qquad\Pi_i=\Pi_i^{(l)}=e_i^{(l)}\cdot q ,
+\end{equation}
+for all covectors $q$. We say that a function $R(a,y;p,q)$ is a \emph{nonnegative form of size $\kappa$} if $R=\sum_l\zeta_lR^{(l)}$,
+\[
+R^{(l)}=R_{00}^{(l)}+2\sum_iR_{0i}^{(l)}\Pi_i+\sum_{ii'}R_{ii'}^{(l)}\Pi_i\Pi_{i'},
+\]
+where the symmetric matrix $(R^{(l)}_{jk})$ of functions of $(a,y;p,\pt)$ is nonnegative at every point, and $R_{00}\in\kappa S(N\Mo)$, $R_{0i}\in\kappa S(\Mo^{1/2})$, $R_{ii'}\in\kappa S(N^{-1})$ on $\supp\zeta_l$. Only derivatives along the orbits are required.
+
+\begin{proposition}\label{crit}
+Assume {\rm(H1)--(H3)}. Suppose that for some $C_1\ge1$ and all large $A$ there are real functions $B_A$, $c_A$ of $(a,y;p,\pt)$ and closed sets $G_A\subset\R^{1+n}$ with the following properties, uniformly in $A$.
+\begin{enumerate}\itemsep1pt
+\item[(E1)] $0\le B_A\le1$, $B_A\in\bar S(1)$, $B_A=0$ and $c_A=0$ for $N\ge\Lambda_A$, and $B_A\to1$ pointwise for $A\to\infty$.
+\item[(E2)] $(1-\theta_1)\,\partial B_A\in\frac1A\bar S(1)$. For $(a,y)\notin G_A$ we have $\theta_1\partial B_A=0$. For every $v\in L^2$ the norm of $v$ on the $4$-neighbourhood of $G_A$ tends to $0$ for $A\to\infty$.
+\item[(E3)] $c_A\in\frac1A\bar S(N^{-1})$, and $(1-\theta_1)B_A'-c_AH$ is a nonnegative form of size $1/A$.
+\end{enumerate}
+Then $\Th$ is essentially self-adjoint on $\Cc(\R^{1+n})$.
+\end{proposition}
+\begin{proof}
+Let $\im z<0$, $v\in L^2$, $\Th v=zv$. For $R\ge1$ let $\chi_R=\chi(|a|/R)\,\chi(m(y)/R)$ with a cut-off function $\chi$ that is $1$ on $(-\infty,1]$ and $0$ on $[2,\infty)$; if $Y=0$, take $|y|$ in place of $m(y)$. It has compact support if $m\to\infty$ at infinity, which we include in (H3), and its derivatives are $O(1/R)$. Put
+\[
+w=\chi_Rv,\qquad u=Z_\rho w,\qquad T=\chi_RZ_\rho\Op(B_A)Z_\rho\chi_R,\qquad Tv=\chi_RZ_\rho\Op(B_A)u .
+\]
+$Z_\rho\chi_R$ has a symbol in $\bar S(N^{-4})$ for fixed $\rho$, so $u\in\Hc$ by the regularity statement in the proof of Lemma \ref{apriori}, and $Tv\in\Hc$. By Lemma \ref{apriori} $\Q(w)\le C\norm v^2$, and also $\Q(rw)\le C\norm{1_rv}^2$. In the following $C$ and $K$ do not depend on $A,R,\rho$. From (\ref{id}) and $\ip v{\Th\chi_RZ_\rho\Op(B_A)u}=\ip u{\Th\Op(B_A)u}+\ip v{[\Th,\chi_RZ_\rho]\Op(B_A)u}$ we get
+\begin{equation}\label{main1}
+2\im z\,\ip u{\Op(B_A)u}=\ip u{i[\Th,\Op(B_A)]u}+2\re i\ip v{[\Th,\chi_RZ_\rho]\Op(B_A)u}.
+\end{equation}
+
+\emph{Step 1: the cut-offs cost nothing.} $[\Th,\chi_RZ_\rho]=[\Th,\chi_R]Z_\rho+\chi_R[\Th,Z_\rho]$. The symbol of $Z_\rho$ is $1+O(\rho N_\varepsilon^2)$ with the corresponding bounds for derivatives, and $\Op(B_A)$ has a symbol that decreases faster than any power of $N$, with constants depending on $A$. So for fixed $A$ and $R$ the second part gives $O(\rho)$. In the first part $[\Th,\chi_R]$ is $R^{-1}$ times a combination of $p$, $X_Y$ (resp.\ of the $q_j$ if $Y=0$) and $1$ with bounded coefficients. $p\,Z_\rho\Op(B_A)$ is bounded by a constant $C_A$, and since $\Op(B_A)$ has a symbol in $S(N^{-1})$ with constants depending on $A$, Lemma \ref{weights} gives $\norm{X_YZ_\rho\Op(B_A)u}\le C_A(\norm{SX_Yw}+\norm w)\le C_A\norm v$; the same holds for $q_j$ if $Y=0$. So the last term of (\ref{main1}) is at most $C_A/R\,\norm v^2+C_{A,R}\,\rho\norm v^2$.
+
+\emph{Step 2: the multiplier.} By the equation $\Th u=zu+[\Th,Z_\rho\chi_R]v$, and as in Step 1
+\[
+\bigl|\re\ip{\Op(c_A)u}{\Th u}\bigr|\le\bigl(\tfrac CA+\tfrac{C_A}R+C_{A,R}\,\rho\bigr)\norm v^2 .
+\]
+
+\emph{Step 3: the main term.} Apply (\ref{c1}) to $b=B_A$ and split all symbols on the right-hand side, including those in $\mathcal R$, with $1=\theta_1+(1-\theta_1)$. On $\supp\theta_1$ the weight $N$ is bounded, so the terms with $\theta_1$ are forms (\ref{forms}) with $\kappa=1$ and symbols that vanish for $(a,y)\notin G_A$. By Lemma \ref{small} they are at most $C\,\norm{1_{G_A^+}v}^2$ where $G_A^+$ is the $4$-neighbourhood of $G_A$. The terms of $\mathcal R$ with $1-\theta_1$ are at most $\frac CA\norm v^2$. (The neighbourhood in $p,\pt$ in Lemma \ref{comm} mixes the two regions only with rapidly decreasing weight and at the same $(a,y)$.) What remains is the quantisation, in the sense of (\ref{c1}), of the polynomial $(1-\theta_1)B_A'$ in $q$. We subtract (\ref{c2}) for $c=c_A$, whose left-hand side is estimated in Step 2. The difference is the quantisation of the polynomial $(1-\theta_1)B_A'-c_AH=\sum_l\zeta_lR^{(l)}$. We insert $q_j=\sum_ie_{ij}\Pi_i+g_j\,(X_Y+\frac i2\dv Y)$. By Lemma \ref{calc} moving the functions $e_{ij}$, $g_j$ through $\Op(\cdot)$ and combining $X_Y$ with the symbols, $X_Y\Op(c)=\Op(\pt c)+\ldots$, changes the forms by $\mathcal R_{1/A}$. So
+\begin{multline*}
+\ip u{i[\Th,\Op(B_A)]u}\ge\sum_l\Bigl(\ip u{\Op(\zeta_lR_{00}^{(l)})u}+2\re\sum_i\ip{\Pi_iu}{\Op(\zeta_lR^{(l)}_{0i})u}\\
++\sum_{ii'}\ip{\Pi_iu}{\Op(\zeta_lR_{ii'}^{(l)})\Pi_{i'}u}\Bigr)-C\norm{1_{G_A^+}v}^2-\bigl(\tfrac CA+\tfrac{C_A}R+C_{A,R}\,\rho\bigr)\norm v^2 .
+\end{multline*}
+Lemma \ref{gard} on each orbit, with $M_0=(N\Mo)^{1/2}$ and $M_i=N^{-1/2}$, bounds the bracket below by a form with symbols $r_{00}\in\frac1AS(\Mo)$, $r_{0i}\in\frac1AS(\Mo^{1/2}N^{-1})$, $r_{ii'}\in\frac1AS(N^{-2})$. This is again $\mathcal R_{1/A}$, so it is at least $-\frac CA\norm v^2$.
+
+\emph{Step 4: limits.} Insert this into (\ref{main1}) and let $\rho\to0$, then $R\to\infty$. Then $u\to w=\chi_Rv\to v$ in $L^2$, and
+\[
+2\im z\,\ip v{\Op(B_A)v}\ \ge\ -\tfrac CA\norm v^2-C\norm{1_{G_A^+}v}^2 .
+\]
+Finally let $A\to\infty$. The $B_A$ are bounded in $S(1)$ and converge pointwise to $1$, so $\Op(B_A)\to1$ strongly. The right-hand side tends to $0$ by (E2), because $v$ is a fixed element of $L^2$. We get $2\im z\norm v^2\ge0$, hence $v=0$. The claim follows from Lemma \ref{one}.
+\end{proof}
+
+\section{Negative cosmological constant}\label{sec:neg}
+We begin with the case in which the escape function is simple. It shows how Proposition \ref{crit} is used. Here $Y=0$, and only a calculus in one variable is needed.
+
+\begin{theorem}\label{gneg}
+Let $n\ge1$, $\lambda>0$, $0\le k_j\le k<\kappa\le6$, $c_j\ge0$, and let $w_1,\dots,w_r$ be smooth nonnegative functions on $\R^n$. Put
+\[
+\tau(a)=\lambda e^{\kappa a}+\sum_jc_je^{k_ja},\qquad V(a,y)=\sum_je^{k_ja}w_j(y).
+\]
+Then $\Th=p^2+\tau-|q|^2-V$ is essentially self-adjoint on $\Cc(\R^{1+n})$.
+\end{theorem}
+\noindent So $\lambda e^{\kappa a}$ dominates all terms $e^{k_ja}\hat w_j(y)$ with $k_j<\kappa$ and \emph{any} smooth functions $\hat w_j=w_j-c_j$ that are bounded below. No bound on the growth or on the derivatives of $\hat w_j$ is needed.
+
+\begin{proof}[Proof of Theorem \ref{neg}]
+By Section \ref{sec:con} the potential is $U=3e^{4\alpha}W-12|\Lambda|e^{6\alpha}+\sum_j\mu_je^{3(1-w_j)\alpha}$, where $W$ is bounded below and $0\le3(1-w_j)<6$. Apply Theorem \ref{gneg} with $\kappa=6$, $\lambda=12|\Lambda|$ and $k$ the maximum of $4$ and the $3(1-w_j)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{gneg}]
+Let $V^\circ=\partial_aV=\sum k_je^{k_ja}w_j$ and $\tau^\circ=\partial_a\tau\ge0$. $N^2=1+p^2+\tau$. Put $\xi=p/N$ and $E_0=p^2+\tau=N^2-1$, so that $H=E_0-|q|^2-V$. By (\ref{flow}) $a'=2p$ and $p'=V^\circ-\tau^\circ$, hence
+\begin{equation}\label{n1}
+N'=\xi V^\circ,\qquad \xi'=\frac{(1-\xi^2)V^\circ-\tau^\circ}N,\qquad 1-\xi^2=\frac{1+\tau}{N^2}.
+\end{equation}
+The letters $c,C>0$ denote constants, and $C_1$ is a large constant to be fixed. Moreover
+\begin{equation}\label{n2}
+\tau^\circ\ge k\tau-C\quad\text{for all }a,\qquad \tau^\circ\ge\Bigl(k+\frac{\kappa-k}2\Bigr)\tau\quad\text{if }\tau\ge\tau_0 .
+\end{equation}
+
+\emph{1. Rising.} Let $\delta>0$ be so small that $\kappa-k-\delta\kappa>0$. Put $f_+=\log N+\ell(\xi)-(1-\delta)\frac\kappa2a$, where $\ell$ is smooth and bounded on $\{\xi\le1/8\}$ and $\ell(\xi)=\log\xi$ for $\xi\ge1/8$. If $H=0$, then $0\le V\le E_0$ and $V^\circ\le kE_0$. So for $H=0$, $\xi\ge1/8$
+\[
+f_+'=\frac{V^\circ-\tau^\circ}p-(1-\delta)\kappa p\le\frac{kp^2+C}p-(1-\delta)\kappa p\le-cN\qquad(N\ge C_1).
+\]
+
+\emph{2. Falling.} Put $f_-=\frac\delta2\log(1+p^2+2\tau)$. Then
+\begin{equation}\label{n3}
+f_-'=\delta p\,\frac{V^\circ+\tau^\circ}{1+p^2+2\tau}\le0\quad\text{for }p\le0,\text{ at \emph{all} points of phase space,}
+\end{equation}
+and $f_-'\le-cN$ for $-\frac12\le\xi\le-\frac18$, $N\ge C_1$, because $\tau\ge\frac34N^2-1$ there and $\tau^\circ\ge c\tau$ by (\ref{n2}).
+
+\emph{3. The turn.} If $H=0$ and $|\xi|\le\frac12$, then $(1-\xi^2)V^\circ\le k(1+\tau)$ and
+\[
+\xi'\le\frac{k-\frac{\kappa-k}2\tau}N\le-cN\qquad(N\ge C_1).
+\]
+Let $h_1(\xi)$ be a smooth function, $h_1=0$ for $\xi\le-\frac14$, $h_1=1$ for $\xi\ge\frac14$, $h_1'>0$ in between, and such that $h_1\le Ch_1'$ for $\xi\le\frac18$ and $1-h_1\le Ch_1'$ for $\xi\ge-\frac18$. Put
+\[
+f=f_-+h_1(\xi)\,(f_++K-f_-).
+\]
+For $|\xi|\le\frac14$ and large $N$ we have $\tau\ge\frac12N^2$, so $\frac\kappa2a=\log N+O(1)$, and both $f_+$ and $f_-$ are $\delta\log N+O(1)$. Hence $f_++K-f_-\ge K/2$ if $K$ is large. If $H=0$, $|f_\pm'|\le CN$ for $|\xi|\le\frac14$. In
+\[
+f'=h_1'\xi'(f_++K-f_-)+h_1f_+'+(1-h_1)f_-'
+\]
+the first term is at most $-cNKh_1'/2$. The second can be positive only for $\xi<\frac18$, where $h_1\le Ch_1'$, the third only for $\xi>0$, where $1-h_1\le Ch_1'$. So for $K$ large
+\begin{equation}\label{n4}
+f'\le-cN\qquad\text{if }H=0,\ \xi\ge-\tfrac12,\ N\ge C_1 .
+\end{equation}
+
+\emph{4. The multiplier.} $f$ depends on $(a,p)$ only. So $F:=-f'=a_0-f_pV^\circ$ with $a_0=-2pf_a+\tau^\circ f_p$, which do not contain $q$ or $y$. The proof of (\ref{n4}) used only that $0\le V^\circ\le kE_0$. So for $\xi\ge-\frac12$, $N\ge C_1$
+\[
+a_0\ge cN,\qquad a_0-kE_0f_p\ge cN .
+\]
+Let $g$ be a smooth function with $\max(s,0)\le g(s)\le\max(s,0)+\eta$ and put $c_2=h_2(\xi)\,\bigl(k\,g(Nf_p)+\eta\bigr)/N$, with a smooth function $h_2$, $0\le h_2\le1$, $h_2=1$ for $\xi\ge-\frac14$ and $h_2=0$ for $\xi\le-\frac12$. Where $h_2=1$
+\begin{equation}\label{n5}
+F-c_2H=(a_0-c_2E_0)+\sum_j(c_2-k_jf_p)V_j+c_2|q|^2 ,
+\end{equation}
+and all three terms are nonnegative for small $\eta$: $c_2\ge k\max(f_p,0)\ge k_jf_p$, and $c_2E_0\le k\max(f_p,0)E_0+(k+1)\eta N$. For $\xi\le-\frac14$ we have $f=f_-$ and $F\ge0$ by (\ref{n3}), so that $F-c_2H$ is a convex combination of nonnegative expressions of the form (\ref{n5}) and $F=a_0-\sum k_jf_pV_j$, in which $a_0\ge0$ and $-f_p\ge0$.
+
+\emph{5. The assumptions of Proposition \ref{crit}.} (H1) and (H2) are clear, $Y=0$. By $\lambda e^{\kappa a}\le N^2$
+\begin{equation}\label{n6}
+f\ge\delta\log N-C\ \ (N\ge C_1)\qquad\text{and}\qquad f_+\le C-(1-\delta)\tfrac\kappa2a\ \ (N\le2C_1).
+\end{equation}
+All derivatives of $f$ of order $\ge1$ are bounded in the scale of $S(1)$: this is clear for $\log N$, functions of $\xi$ and $a$, and where $h_1'\ne0$ the difference $f_+-f_-$ is bounded. Let $\chi$ be a smooth nonincreasing function, $\chi=1$ on $(-\infty,1]$, $\chi=0$ on $[2,\infty)$, and
+\begin{equation}\label{BA}
+B_A=\chi(f/A)\ \text{ for }N\ge C_1,\qquad B_A=1-h_1(\xi)\bigl(1-\chi((f_++K)/A)\bigr)\ \text{ for }N\le2C_1 .
+\end{equation}
+For $C_1\le N\le2C_1$ and large $A$ the two definitions agree: $a$ is bounded above. If $a\ge-C'$, then $f_\pm$ are bounded and both expressions are $1$. If $a\le-C'$ with $C'$ large, then $1+\tau\le\frac14N^2$, provided that $C_1$ is large, so $|\xi|>\frac12$ and $h_1(\xi)\in\{0,1\}$; the expressions are equal for $h_1=1$, and both are $1$ for $h_1=0$ because $f_-$ is bounded. By (\ref{n6}) $B_A=0$ for $N\ge\Lambda_A$. For $N\ge C_1$ each derivative of $B_A$ contains a factor $1/A$. For $N\le2C_1$ the function $B_A$ is locally constant outside $G_A=\{a\le-cA\}$ by (\ref{n6}). Clearly $B_A\to1$ pointwise. This proves (E1) and (E2).
+
+For (E3) put $c_A=(1-\theta_1)\,\frac1A|\chi'(f/A)|\,c_2$. For $N\ge C_1$ we have $B_A'=\frac1A\chi'(f/A)f'=\frac1A|\chi'(f/A)|F$, hence
+\[
+(1-\theta_1)B_A'-c_AH=\tfrac1A(1-\theta_1)|\chi'(f/A)|\,(F-c_2H).
+\]
+By (\ref{n5}) this is a nonnegative form of size $1/A$ with $\Pi_i=q_i$, $R_{0i}=0$, $R_{ii'}$ proportional to $c_2\delta_{ii'}$, and $R_{00}$ the sum of the first two terms in (\ref{n5}), which is in $S(N\Mo)$ because $a_0\in S(N)$ and $f_p,c_2\in S(N^{-1})$; no derivatives in $y$ are needed. Proposition \ref{crit} gives the claim.
+\end{proof}
+
+\section{The potential of type IX}\label{sec:W}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=.8]
+\begin{scope}
+\draw[thick] plot[smooth cycle,tension=.55] coordinates {(3,0.05) (1.1,.62) (.15,1.05) (-.55,1.5) (-1.46,2.62) (-1.54,2.57) (-1.12,1.35) (-1.0,0) (-1.12,-1.35) (-1.54,-2.57) (-1.46,-2.62) (-.55,-1.5) (.15,-1.05) (1.1,-.62) (3,-.05)};
+\foreach \w in {60,180,300}{\draw[dashed] (0,0)--(\w:2.6);\draw[line width=9pt,gray,opacity=.25] (0,0)--(\w:2.6);}
+\foreach \w/\e in {20/0,-20/0,100/120,140/120,220/240,260/240}{\draw[->] (\w:.7)-- ++(\e:.65);}
+\foreach \w in {0,120,240}{\draw[->] (\w:1.6)--(\w:2.4);}
+\node at (3.35,0.05) {\small$e_1$}; \node at (-1.75,2.85) {\small$e_2$}; \node at (-1.75,-2.85) {\small$e_3$};
+\node at (1.65,2.45) {\small$O$}; \node at (2.4,.75) {\small$D$};\node at (.3,-3.2) {\small(a)};
+\end{scope}
+\begin{scope}[xshift=6.4cm,yshift=-2.2cm]
+\draw[->] (0,0)--(6.6,0); \draw[->] (0,0)--(0,4.6) node[right]{\small$\alpha$};
+\draw[thick] plot[smooth,tension=.6] coordinates {(.4,.2) (1.2,1.4) (2.2,2.6) (3.1,3.2) (3.7,3.3) (4.4,2.9) (5.2,1.7) (5.8,.5)};
+\draw[dotted] (3.0,0)--(3.0,4.2); \draw[dotted] (4.2,0)--(4.2,4.2);
+\node at (1.4,3.9) {\small$f_+$}; \node at (3.6,3.9) {\small glue}; \node at (5.3,3.9) {\small$f_-$};
+\node at (3.2,-1) {\small(b)}; \node at (6.1,-.25) {\small clock};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The anisotropy plane (schematic). The curve is a level line $W=\text{const}>0$; three channels run out along $e_1,e_2,e_3$. Arrows: the field $Y$. Shaded: the set $O$ around the rays $-se_i$, on which $Y$ turns. (b) A universe of type IX rises, turns once at high momentum, and falls. The escape function $f$ is glued together from $f_+$ and $f_-$ during the turn.}\label{fig}
+\end{figure}
+Let $W=\sum_i(e^{-8l_i}-2e^{4l_i})$, $l_i=\beta\cdot e_i$, and $b(\beta)=\max_il_i\ge\frac12|\beta|$. The function $b$ has kinks on the three rays $\{-se_i:s\ge0\}$; let $\mathcal K$ be their union. Take a nonnegative radially nonincreasing function $\varrho\in\Cc(\R^2)$ with support in $|\beta|\le r_0$ and integral $1$, strictly decreasing in $|\beta|$ on its support, and put
+\[
+m=\varrho*b,\qquad Y=\nabla m,\qquad D=\{\dist(\beta,\mathcal K)>r_0\},\qquad O=\{\dist(\beta,\mathcal K)<r_0+4\}.
+\]
+$m$ is convex and smooth, $m-b$ is bounded, and $|Y|\le1$. We choose $r_0$ so large that $|\nabla^2m|\le\frac12$. $D$ has three pieces, one around each direction $e_i$; there $b=l_i$, $m=b$ and $Y=e_i$. Let $\varrho_1\ge0$ be a radial bump function with support in $|\beta|\le0.02$, and let $\omega=5\,\varrho_1*(e^{-2b})$, where $\varrho_1$ is normalised such that $\omega=5e^{-2b}$ where $b$ is linear. Then
+\begin{equation}\label{om}
+4.5\,e^{-2b}\le\omega\le5.5\,e^{-2b},\qquad|\nabla\omega|\le2\omega,\qquad w:=W+\omega,\qquad G:=Y\cdot\nabla W .
+\end{equation}
+All derivatives of $\omega$ are bounded by constants times $\omega$. On a piece of $D$ let $d=\sqrt3\,\mathsf y$, where $\mathsf y$ is the coordinate orthogonal to $e_i$. The two smaller of the $l_j$ are $-\frac b2\pm\frac d2$, and
+\begin{equation}\label{WD}
+\begin{aligned}
+W&=W_1-W_2-4e^{-2b}+e^{-8b},\qquad W_1=2e^{4b}(\cosh4d-1),\quad W_2=4e^{-2b}(\cosh2d-1),\\
+G&=\partial_bW=4(W_1-W_2)+6W_2+8e^{-2b}-8e^{-8b}=4W+6W_2+24e^{-2b}-12e^{-8b} .
+\end{aligned}
+\end{equation}
+Since $\cosh4d-1\ge4(\cosh2d-1)$, we have $W_1\ge2W_2$ for $b\ge0$. This and the formula for $W$ hold on the whole sector where $l_i=b$.
+
+\begin{lemma}\label{W}
+There are positive constants with the following properties.
+\begin{itemize}\itemsep1pt
+\item[(W1)] $w\ge c\,\omega>0$ everywhere.
+\item[(W2)] $G\ge0$, with equality only at $\beta=0$, where $W=-3$ and $Y=0$. $Y$ has no other zero.
+\item[(W3)] $G\ge c_*W$ where $W>0$. For every $\epsilon>0$ there is $R$ with $G\ge(4-\epsilon)W$ for $|\beta|\ge R$, $W>0$.
+\item[(W4)] $G\ge c_3\,\omega$ where $|W|\le c_4\omega$. Moreover $|G|\le Cw$ everywhere.
+\item[(W5)] $|(Y\cdot\nabla)^jw|\le C_jw$ everywhere, and $|\partial_\beta^jw|\le C_jw$ on $O$, for all $j$.
+\end{itemize}
+\end{lemma}
+\noindent The derivatives of $W$ across a channel are not bounded by $w$: at $d=0$ we have $w=e^{-2b}+e^{-8b}$, but $\partial_d^2W\approx32e^{4b}$. This is why (W5) distinguishes directions.
+\begin{proof}
+(W1) $W+4e^{-2b}=W_1-W_2+e^{-8b}\ge0$ and $\omega\ge4.5e^{-2b}$.
+
+(W2) We have $\nabla W=-8\sum_ig(l_i)e_i$ with $g(l)=e^{-8l}+e^{4l}$, and $Y=\sum_ip_ie_i$, where $p_i\ge0$ is the $\varrho$-mass around $\beta$ of the sector $\{l_i=b\}$, $\sum p_i=1$. As $e_i\cdot e_j=-\frac12$ for $i\ne j$,
+\begin{equation}\label{G}
+G=12\sum_i\bigl(\tfrac13-p_i\bigr)g(l_i).
+\end{equation}
+A reflection that exchanges $e_i$ and $e_j$ shows that $l_i>l_j$ implies $p_i\ge p_j$. So, if $l_1\ge l_2\ge l_3$, $p$ is a convex combination of $(1,0,0)$, $(\frac12,\frac12,0)$ and $(\frac13,\frac13,\frac13)$, and $G$ is the same combination of the three values of (\ref{G}) at these points. The value at $(1,0,0)$ is $4W_1+2W_2+8e^{-2b}-8e^{-8b}\ge0$. For $(\frac12,\frac12,0)$ write $l_3=-s$ and $l_{1,2}=\frac s2\pm\frac e2$ with $0\le e\le3s$. The value is
+\[
+4g(l_3)-2g(l_1)-2g(l_2)=4e^{8s}+4e^{-4s}-4e^{-4s}\cosh4e-4e^{2s}\cosh2e ,
+\]
+a concave function of $e$ with the values $4e^{8s}-4e^{2s}$ at $e=0$ and $2e^{-4s}-2e^{-16s}$ at $e=3s$; so it is positive for $s>0$. The third value is $0$. If $\beta\ne0$, $p\ne(\frac13,\frac13,\frac13)$, because $\varrho$ is strictly decreasing on its support, and $G>0$. The zeros of $Y$ are the points with $p=(\frac13,\frac13,\frac13)$.
+
+(W3), (W4) On $D$ they follow from (\ref{WD}) for large $b$: there $G\ge4W$, and $|W|\le c_4\omega$ implies $G\ge(24-12-22c_4)e^{-2b}$; $|G|\le Cw$ because $W_2\le W_1/2$. On $O$ far out, near the ray $-se_3$, say, we have $l_3=-s$, $l_{1,2}=\frac s2+O(1)$, $p_3=0$, so $W=e^{8s}(1+O(e^{-6s}))$ and $G=4e^{8s}+O(e^{2s})$. The rest is a compact set, on which $G$ is positive where $W\ge-1$, since $W(0)=-3$.
+
+(W5) On $D$ the derivative $\partial_b$ multiplies each exponential in (\ref{WD}) by a constant, and $w=W_1-W_2+e^{-2b}+e^{-8b}\ge\frac12W_1+e^{-2b}$. $O$ is the union of a compact set and of strips around the rays $-se_i$, in which $e^{8s}$ dominates $w$ and all its derivatives.
+\end{proof}
+
+Finally let $c_u(\beta)$ be a smooth function, $0\le c_u\le1$, which is $0$ near $\beta=0$ and $1$ where $W\ge-1$, such that $W<-1$ wherever $\nabla c_u\ne0$. This is possible because $W(0)=-3$. On $D$ and for $|\beta|\ge2$ we have $W\ge-4e^{-2b}\ge-4e^{-2}>-1$ and $c_u=1$.
+
+\section{The escape function for type IX}\label{sec:f}
+\subsection{Notation}
+We treat Theorems \ref{main} and \ref{matter} (a) together. Let $M(\alpha)=\sum_j\mu_je^{k_j\alpha}$ be a finite sum, $\mu_j>0$, $0\le k_j<4$; for Theorem \ref{main} $M=0$. Let $M^\circ=\partial_\alpha M$ and $\mathsf d=4-\max k_j\in(0,4]$, $\mathsf d=4$ if $M=0$. Then
+\begin{equation}\label{M}
+0\le M^\circ\le(4-\mathsf d)M,\qquad \mathsf q:=4M-M^\circ\ge\mathsf dM .
+\end{equation}
+Put
+\[
+\tau=e^{4\alpha}\omega,\quad U=e^{4\alpha}W,\quad U_1=U+\tau=e^{4\alpha}w>0,\quad V=U_1+M,\quad N^2=1+\pa^2+\tau .
+\]
+Then $\Th=\pa^2+\tau-|\pb|^2-V$ is of the form (\ref{gen}) with $a=\alpha$, $y=\beta$, $q=\pb$, and (H1)--(H3) hold by (\ref{om}) and Lemma \ref{W}. The point is that $\tau$ is only as large as the potential on the axes of the channels, while $V$ contains the large walls. As before $\pt=Y\cdot\pb$. We write
+\[
+\xi=\pa/N,\qquad \ptt=-\tfrac12\nabla\log\omega\cdot\pb,\qquad|\ptt|\le|\pb|,\qquad\ptt=\pt\text{ on }D .
+\]
+From (\ref{flow}): $\alpha'=2\pa$, $\beta'=-2\pb$, $\pa'=4U+M^\circ$, $\tau'=\tau(8\pa+4\ptt)$, and therefore
+\begin{gather}
+|\pb|^2+U_1+M+H=\pa^2+\tau=N^2-1,\label{f1}\\
+(N^2)'=8\pa U_1+2\pa M^\circ+4\tau\ptt,\label{f2}\\
+\xi'=\frac{(1-\xi^2)(4U_1+M^\circ)-4\tau}N-\frac{2\xi\tau\ptt}{N^2},\qquad1-\xi^2=\frac{1+\tau}{N^2},\label{f3}\\
+\pt'=e^{4\alpha}G-2\,\pb\cdot\nabla^2m\,\pb .\label{f4}
+\end{gather}
+A state is \emph{on shell} if $|H|\le\varepsilon_0N^2$ and $N\ge C_1$, with constants $\varepsilon_0$, $C_1$ to be chosen. Then $|\pb|^2$, $U_1$, $M$ are at most $(1+\varepsilon_0)N^2$.
+
+\subsection{Definition}
+Let $h:\R\to\R$ be odd and smooth, $h(Z)=Z$ for $|Z|\le1$, $h$ constant for $|Z|\ge1.1$, $0\le h'\le1$. So $|h|\le1.1$, $h'(Z)|Z|\le1.1$ and $|h(Z)|\le|Z|$.
+
+Let $0<k_0\le\frac18$ and let $\kappa(m)$ be a smooth nondecreasing function, $\kappa=k_0$ for $m\le m_1$, $\kappa=\frac12$ for $m\ge m_2$, $0\le\kappa'\le k_1$. Put
+\begin{equation}\label{s}
+\mathsf s(m)=\frac{2(\kappa(m)-k_0)}{1-2k_0},\qquad 0\le\mathsf s\le1,\qquad 0\le4\kappa-2\mathsf s\le8k_0 ,
+\end{equation}
+and let $\mu(\alpha,\beta)=2\alpha-\nu(m(\beta))$ with $\nu'=\mathsf s$, $\nu=0$ for $m\le m_1$. Since $\nu(m)-m$ is bounded for large $m$,
+\begin{equation}\label{mu}
+c\,\tau\le e^{2\mu}\le C\,\tau .
+\end{equation}
+Let $\delta,\eta\in(0,1)$ be small. Let $\lambda_+(\xi)$ and $\xi_\#(\xi)$ be smooth with $\lambda_+=\log\xi$, $\xi_\#=\xi$ for $\xi\ge\eta/4$, and $\lambda_+$ bounded, $\xi_\#\ge\eta/8$ constant for $\xi\le\eta/8$. Let $\lambda_-(\xi)$ be smooth, $\lambda_-=-\log|\xi|$ for $-\frac35\le\xi\le-\frac\eta4$, constant for $\xi\le-\frac7{10}$ and for $\xi\ge-\frac\eta8$, with $0\le\lambda_-'\le1/|\xi|$ for $\xi<0$. Define
+\begin{align}
+f_+&=\log N+\lambda_+(\xi)-\bigl(1-\tfrac\delta2\bigr)\mu-\kappa(m)\,c_u(\beta)\,h\Bigl(\frac{\pt}{N\xi_\#}\Bigr),\label{fp}\\
+f_-&=\tfrac\delta2\Bigl[\tfrac12\log(1+\pa^2+10\tau)+\lambda_-(\xi)\Bigr],\label{fm}\\
+\Phi&=\xi-\tfrac\eta8\,c_u(\beta)\,h(\pt/N),\qquad f=f_-+h_1(\Phi)\,(f_++K-f_-).\label{ff}
+\end{align}
+Here $h_1$ is smooth, $h_1=0$ on $(-\infty,-\frac\eta2]$, $h_1=1$ on $[\frac\eta2,\infty)$, $h_1'>0$ in between, $h_1\le C_\eta h_1'$ for $\Phi\le\frac{2\eta}5$ and $1-h_1\le C_\eta h_1'$ for $\Phi\ge-\frac{2\eta}5$. Since $|h|\le1.1$,
+\begin{equation}\label{Phi}
+|\Phi-\xi|\le0.14\,\eta .
+\end{equation}
+
+The constants are chosen in the following order: $r_0$, $\varrho$, $c_u$; $k_0$; $m_1$; $k_1$ (and $m_2$); $\delta$; $\mu_2$ and $\eta$; an upper bound for $\varepsilon_0$; $K$; then $\varepsilon_0$ and $C_1$. Each may depend on the preceding ones. The final choice of $\varepsilon_0$ is made in Section \ref{sec:mult}; all statements remain true if $\varepsilon_0$ is decreased and $C_1$ increased. $c>0$ and $C$ are constants that depend on these choices. The aim is the following statement.
+
+\begin{proposition}\label{esc}
+The constants can be chosen such that on shell $f'\le-cN$ for $\xi\ge-\frac34$. At \emph{all} points of phase space with $\xi\le-\frac7{10}$
+\begin{equation}\label{f5}
+-f'\ge c_2H\qquad\text{with}\quad c_2=\frac{5\,\delta\,\tau}{(1+\pa^2+10\tau)\,N}\, .
+\end{equation}
+For $N\ge C_1$ we have $f\ge\frac\delta2\log N-C$, and all derivatives of $f$ of order $\ge1$ are bounded in the scale of $\bar S(1)$.
+\end{proposition}
+
+\subsection{Falling}
+Let $\pa\le0$ and $\mathsf Q=1+\pa^2+10\tau$. By (\ref{f1}) and the equations of motion
+\begin{equation}\label{g1}
+\mathsf Q'=-\bigl[8|\pa|U_1+2|\pa|M^\circ+\tau(72|\pa|-40\ptt)\bigr].
+\end{equation}
+
+\emph{(i) $\xi\le-\frac7{10}$.} Here $f=f_-$ and $\lambda_-$ is constant. By (\ref{f1}) $-H=|\pb|^2+U_1+M-N^2+1$, so at every point
+\[
+\begin{aligned}
+8|\pa|U_1+2|\pa|M^\circ+\tau(72|\pa|-40\ptt)-\frac{20\tau}NH&\ge72\,\tau|\pa|-40\,\tau|\pb|+\frac{20\tau}N\bigl(|\pb|^2-N^2\bigr)\\
+&\ge\tau\,(72|\pa|-40N)\ \ge0 ,
+\end{aligned}
+\]
+because $|\pb|^2-2N|\pb|+N^2\ge0$ and $72\cdot0.7>40$. Since $-f_-'=\frac\delta{4\mathsf Q}(-\mathsf Q')$, this is (\ref{f5}).
+
+\emph{(ii) $-\frac34\le\xi\le-\frac\eta4$, on shell.} We use units with $N=1$ and write $P=|\pb|$ and $\epsilon$ for quantities bounded by $C(\varepsilon_0+C_1^{-2})$. By (\ref{f1}), $U_1=1-P^2-M+\epsilon$, and by (\ref{f3}), $\tau=1-\xi^2+\epsilon$ and
+\begin{equation}\label{g2}
+\xi'=-4\tau P^2-\tau\mathsf q-2\xi\tau\ptt+\epsilon .
+\end{equation}
+Put $r=\ptt/|\xi|$; then $P\ge|r\xi|$. With $\theta=|\xi|\lambda_-'(\xi)\in[0,1]$ we obtain from (\ref{g1}) and (\ref{g2})
+\[
+\tfrac2\delta f_-'=\frac{\mathsf Q'}{2\mathsf Q}+\lambda_-'\xi'\ \le\ |\xi|\Bigl[-\frac\tau{\mathsf Q}(36-20r)+\theta\,\tau\,(2r-4r^2)\Bigr]+\frac{|\epsilon|}{|\xi|} .
+\]
+Here $\frac\tau{\mathsf Q}=\frac\tau{1+9\tau}+\epsilon\in[0.08,0.1+\epsilon]$, because $\tau\ge\frac7{16}+\epsilon$. If $r\le\frac12$, the bracket is at most $-0.08\cdot26+\frac14<-1.8$. If $\frac12\le r\le1.7$, it is at most $-0.08\cdot2=-0.16$. If $r\ge1.7$, then $|\xi|\le P/1.7<\frac35$, so $\theta=1$ and $\tau\ge0.63$, and the bracket is at most $\max(0,2r-3.6)-0.63\,(4r^2-2r)+\epsilon<-1.7$. Therefore $f_-'\le-c|\xi|+C|\epsilon|/|\xi|$, and since $|\xi|\ge\frac\eta4$, $f_-'\le-cN$ if $\varepsilon_0$ and $C_1^{-2}$ are small compared with $\eta^2$.
+
+\subsection{Rising}
+Let $\xi\ge\frac\eta4$, on shell. Then $\log N+\lambda_+(\xi)=\log\pa$ and $N\xi_\#=\pa$. We use units with $\pa=1$ and put $P=|\pb|$, $Z=\pt$, $|Z|\le P$; $G_U=e^{4\alpha}G$ in these units. By (\ref{f1}) $U+M=1-P^2+\epsilon$ with $|\epsilon|\le16\,\varepsilon_0/\eta^2$, so $4U+M^\circ=4-4P^2-\mathsf q+4\epsilon$. Since $\mu'=4\pa+2\mathsf sZ$ and $m'=-2Z$, we get
+\begin{equation}\label{r0}
+\begin{aligned}
+f_+'={}&\mathsf E+\delta(2+\mathsf sZ)+2\kappa'c_uZh(Z)+2\kappa\,h(Z)\,\pb\cdot\nabla c_u+4\epsilon,\\
+\mathsf E={}&-4P^2-\mathsf q-2\mathsf sZ-\kappa\,c_u\,h'(Z)\bigl[G_U-2\,\pb\cdot\nabla^2m\,\pb-(4U+M^\circ)Z\bigr].
+\end{aligned}
+\end{equation}
+Without the function $h$, the state $P=0$ would be bad: the universe hits a wall head-on, its anisotropy is momentarily at rest, and $\log\pa$ rises exactly at the rate $2\cdot2\pa$. The term with $h$ uses that the wall then sets $\pt$ in motion, $G_U\ge cU$.
+
+\emph{(a) $m\le m_1$.} Here $\mathsf s=\kappa'=0$ and $\kappa=k_0$. Let $\mu_1\in(0,\frac14)$ be small. If $P^2+M\ge\mu_1$, we use $G_U\ge0$ and $h'|Z|\le1.1$. The terms with $\kappa$ are at most $Ck_0(1+P^2+M)\le Ck_0\mu_1^{-1}(P^2+M)$, and $4P^2+\mathsf q\ge\mathsf d(P^2+M)$. So for $k_0\le c\mathsf d\mu_1$ and $\delta\le c\mathsf d\mu_1$ we get $f_+'\le-\frac{\mathsf d}4(P^2+M)+4\epsilon$. If $P^2+M\le\mu_1$, then $U\ge1-2\mu_1>0$, hence $W>0$, $c_u=1$, $\nabla c_u=0$, $h'=1$ and $G_U\ge\frac12c_*$ by (W3). The other two terms in the bracket are at most $6\sqrt{\mu_1}\le\frac14c_*$ if $\mu_1$ is small enough. This gives $f_+'\le-\frac14k_0c_*+3\delta+4\epsilon$. So $\mu_1$ depends on $c_*$, $k_0$ on $\mu_1$ and $\mathsf d$, and $\delta$ on $k_0$. We also take $k_0\le\mathsf d/16$.
+
+\emph{(b) $m\ge m_1$.} If $m_1$ is large, then $c_u=1$ and $G_U\ge(4-\epsilon_1)U$ where $U>0$, with $\epsilon_1$ as small as we like compared with $k_0$. We show that
+\begin{equation}\label{r1}
+\mathsf E\le-c_b\,(1+P^2+M),\qquad c_b>0\text{ depending on }k_0,\mathsf d\text{ only},
+\end{equation}
+if $\epsilon=\epsilon_1=0$. Then $f_+'\le-\frac{c_b}2$ follows if $\epsilon_1$, $k_1$, $\delta$, $\epsilon$ are small. Recall that $|2\pb\cdot\nabla^2m\,\pb|\le P^2$, $\kappa\le\frac12$ and (\ref{s}).
+
+\emph{$U\le0$, $P\le1$.} Then $h'=1$, $G_U\ge0$, $M\ge1-P^2$, $4U+M^\circ=4-4P^2-\mathsf q$. For $Z=-z\le0$
+\[
+\mathsf E\le-4P^2-\mathsf q+4\kappa z+\kappa P^2-\kappa z(4-4P^2-\mathsf q)\le-4P^2+\tfrac12P^2+2P^2-\tfrac12\mathsf q=-\tfrac32P^2-\tfrac12\mathsf q .
+\]
+For $Z\ge0$ we use $-2\mathsf sZ\le-2\mathsf sZ(1-P^2)$ and $4\kappa-2\mathsf s\le8k_0$, so
+$
+\mathsf E\le-\frac72P^2-\mathsf q+8k_0(1-P^2)\le-\frac72P^2-\frac12\mathsf q ,
+$
+since $\mathsf q\ge\mathsf d(1-P^2)$ and $k_0\le\mathsf d/16$.
+
+\emph{$U\le0$, $P\ge1$.} For $Z=-z\le0$ we use $h'z\le1.1$:
+\[
+\mathsf E\le-4P^2-\mathsf q+2P+\tfrac12P^2+0.55\,(4P^2-4+\mathsf q)=-1.3P^2+2P-2.2-0.45\,\mathsf q ,
+\]
+and $1.3P^2-2P+2.2>0$, because $4-4\cdot1.3\cdot2.2<0$. For $Z\ge0$ the terms with $Z$ are $\le0$, and $\mathsf E\le-\frac72P^2-\mathsf q$.
+
+\emph{$U>0$.} Then $P^2+M<1$, $h'=1$. For $Z=-z\le0$
+\[
+\mathsf E\le-4P^2-4M+M^\circ+4\kappa z-\kappa\bigl[4(1-P^2-M)(1+z)-P^2+M^\circ z\bigr].
+\]
+The right-hand side is increasing in $M^\circ$, so we may put $M^\circ=(4-\mathsf d)M$. Then it is an affine function of $(P^2,M)$ on the triangle $P^2\ge z^2$, $M\ge0$, $P^2+M\le1$, and it suffices to look at the corners:
+\begin{align*}
+(z^2,0):&\quad-4z^2+\kappa(-4+5z^2+4z^3)\le\max(-4\kappa,\,5\kappa-4)\le\max(-4k_0,-\tfrac32),\\
+(1,0):&\quad-4+4\kappa z+\kappa\le-\tfrac32,\\
+(z^2,1-z^2):&\quad-4z^2+\kappa z^2+4\kappa z^3-\mathsf d(1-z^2)(1-\kappa z)\le-\tfrac32z^2-\tfrac{\mathsf d}2(1-z^2).
+\end{align*}
+For $Z\ge0$, by $4\kappa Z-2\mathsf sZ\le8k_0Z\le2k_0+8k_0P^2$,
+\begin{align*}
+\mathsf E&\le-4P^2+\kappa P^2-\mathsf q-4\kappa U+(4-4P^2-\mathsf q)\kappa Z-2\mathsf sZ\\
+&\le-\tfrac72P^2-\mathsf dM-4k_0(1-P^2-M)+2k_0+8k_0P^2\le-2k_0-2P^2-\tfrac{\mathsf d}2M .
+\end{align*}
+This proves (\ref{r1}). In the original units we have $f_+'\le-c\pa\le-cN$ on shell for $\xi\ge\frac\eta4$.
+
+\subsection{The turn}
+Let $|\xi|\le\eta$, on shell, in units with $N=1$. Let $z=\pt$ in these units, $|z|\le P$. We have $\tau=1-\xi^2+\epsilon\ge\frac12$. By (\ref{f2}) and (\ref{f4})
+\[
+z'=e^{4\alpha}G-2\,\pb\cdot\nabla^2m\,\pb-z\bigl(4\xi U_1+\xi M^\circ+2\tau\ptt\bigr),\qquad|z'|\le C_z,
+\]
+since $e^{4\alpha}G\le CU_1$ by (W4), and by (\ref{g2}) $\xi'\le-4\tau P^2-\tau\mathsf dM+2\eta\tau P+\epsilon$. Let $\mu_2\in(0,1)$.
+
+If $P^2+M\ge\mu_2$, then $\xi'\le-\frac{\mathsf d}4\mu_2$ for $\eta\le c\mathsf d\mu_2$, and $\Phi'\le-\frac{\mathsf d}4\mu_2+\frac\eta8(C_z+C)\le-\frac{\mathsf d}8\mu_2$ for smaller $\eta$.
+
+If $P^2+M\le\mu_2$, then $U=U_1-\tau=\xi^2-P^2-M+\epsilon$, so $|W|\le2(\eta^2+\mu_2+|\epsilon|)\,\omega$. If $\mu_2$ and $\eta$ are small, (W4) applies, $W\ge-1$, $c_u=1$, $\nabla c_u=0$, $h'=1$ and $e^{4\alpha}G\ge c_3\tau\ge\frac{c_3}2$. The other terms in $z'$ are small, and $z'\ge\frac{c_3}4$. Moreover $\xi'\le-4\tau P^2+2|\xi|\tau P+\epsilon\le\frac14\eta^2+\epsilon$. So
+\[
+\Phi'\le\tfrac14\eta^2+\epsilon-\tfrac\eta8\cdot\tfrac{c_3}4\le-\tfrac{c_3}{64}\,\eta
+\]
+if $\eta\le\frac{c_3}{32}$ and $\epsilon$ is small compared with $\eta$. In both cases $\Phi'\le-cN$ on shell for $|\xi|\le\eta$. In words: at the top the universe turns because its shear is large or, if it is not, because the anisotropy is pushed away from the place where the curvature vanishes.
+
+\subsection{Proof of Proposition \ref{esc}}
+For $|\Phi|\le\frac\eta2$ we have $|\xi|\le0.64\,\eta$ by (\ref{Phi}). There $\tau\ge\frac12N^2-1$, so $e^{2\mu}$ is comparable with $N^2$ by (\ref{mu}), and $f_+$ and $f_-$ are both $\frac\delta2\log N+O(1)$ with a bound that depends on $\eta$. We take $K$ so large that $f_++K-f_-\ge K/2$ there. On shell $|f_\pm'|\le CN$ for $|\xi|\le\eta$, and
+\[
+f'=h_1'(\Phi)\,\Phi'\,(f_++K-f_-)+h_1f_+'+(1-h_1)f_-' .
+\]
+$f_+'\le-cN$ holds for $\xi\ge\frac\eta4$. If $\xi<\frac\eta4$, then $\Phi<\frac{2\eta}5$ and $h_1\le C_\eta h_1'$. $f_-'\le-cN$ holds for $\xi\le-\frac\eta4$, and if $\xi>-\frac\eta4$ then $1-h_1\le C_\eta h_1'$. So for large $K$ the first term absorbs the terms with a possibly wrong sign, and $f'\le-cN$ on shell for $\xi\ge-\frac34$. Statement (\ref{f5}) was shown above. By (\ref{mu}) $\mu\le\log N+C$, so $f_+\ge\frac\delta2\log N-C$ where $h_1\ne0$; also $f_-\ge\frac\delta2\log N-C$. Finally, $\log N$, $\xi$, $\mu$, $\pt/N$ and functions of $m$ and $\beta$ have bounded derivatives in the scale of $\bar S(1)$, by (\ref{om}) in all directions of $\beta$; $h(\pt/(N\xi_\#))$ and $h(\pt/N)$ are constant for $|\pt|\ge2N$; and $f_+-f_-$ is bounded where $h_1'\ne0$. This proves the proposition. \qed
+
+\section{The multiplier, and the proofs of the theorems}\label{sec:mult}
+\subsection{The multiplier}
+Proposition \ref{esc} is a statement on $H=0$ and near it. The operator argument needs an inequality at all points of phase space.
+
+\begin{lemma}\label{mult}
+For small $\varepsilon_0$ and large $C_1$ there is a function $c_2\in\bar S(N^{-1})$ of $(\alpha,\beta;\pa,\pt)$, defined for $N\ge C_1$, such that $F-c_2H$ with $F=-f'$ is a nonnegative form of size $1$ on $N\ge C_1$ in the sense of Section \ref{sec:prop}.
+\end{lemma}
+\begin{proof}
+All inequalities below are affine in $c_2$. So we may construct $c_2$ in different regions and combine the results with partitions of unity in $\beta$ and in $\xi$. We use three regions of the $\beta$-plane: $D$; $O_1=\{\beta\in O:|\beta|>\rho_0/2\}$, and $\{|\beta|<\rho_0\}$, where $\rho_0$ is so small that $c_u=0$ for $|\beta|\le\rho_0$. Let $\chi_0(s)$ be smooth, $0\le\chi_0\le1$, $\chi_0=1$ for $s\le-1$ and $\chi_0=0$ for $s\ge-\frac12$.
+
+\emph{(o) $\xi\le-\frac7{10}$.} By the computation leading to (\ref{f5}), $F-c_2H$ with $c_2$ from (\ref{f5}) is a polynomial of degree two in $\pb$ that is nonnegative for all $\pb$, with coefficients in the required classes; $\ptt$ is linear in $\pb$. For the rest let $\xi\ge-\frac34$.
+
+\emph{(i) $O_1$.} Here $|Y|\ge c$. Let $e=Y/|Y|$, $e^\perp$ the orthogonal unit vector and $\Pi=e^\perp\cdot\pb$. So $\pb=e^\perp\Pi+|Y|^{-1}e\,\pt$. Fix $(\alpha,\beta;\pa,\pt)$. As a polynomial in $\Pi$
+\begin{equation}\label{m1}
+F=F_0+F_1\Pi+F_2\Pi^2,\qquad H=E-\Pi^2,\qquad E=\pa^2+\tau-V-\pt^2/|Y|^2 ,
+\end{equation}
+where $F_2=2(\partial_{\pt}f)\,e^\perp\cdot\nabla^2m\,e^\perp\in\bar S(N^{-1})$ and $|F_1|\le C$. $F_0$ contains $V$ and $\pt$; since $\pt^2+V\le C(N^2+|E|)$,
+\begin{equation}\label{m2}
+|F_0|\le C(N+|E|/N).
+\end{equation}
+Put $D_0=F_0+F_2E$ and $c_2=-F_2+\ell$. Then
+\begin{equation}\label{m3}
+F-c_2H=(D_0-\ell E)+F_1\Pi+\ell\,\Pi^2 ,
+\end{equation}
+which is nonnegative for all $\Pi$ if $\ell>0$ and $F_1^2\le4\ell(D_0-\ell E)$. If $E\ge0$, the states with $\Pi=\pm\sqrt E$ have $H=0$, and Proposition \ref{esc} gives $D_0-|F_1|\sqrt E\ge cN$. For small $\varepsilon_2>0$ put
+\[
+\ell_1=\frac{D_0}{2E+\varepsilon_2N^2}.
+\]
+If $E\ge0$, then $D_0\ge|F_1|(E+\varepsilon_2N^2)^{1/2}$ for small $\varepsilon_2$, and
+\[
+4\ell_1(D_0-\ell_1E)=\frac{4D_0^2(E+\varepsilon_2N^2)}{(2E+\varepsilon_2N^2)^2}\ge\frac{D_0^2}{E+\varepsilon_2N^2}\ge F_1^2 .
+\]
+If $-\varepsilon_0N^2\le E\le0$ with $\varepsilon_0\le\varepsilon_2/4$, the state with $\Pi=0$ is on shell, so $F_0\ge cN$ and $D_0\ge\frac c2N$ for small $\varepsilon_0$; hence $\ell_1\ge\frac c{2\varepsilon_2N}$, $D_0-\ell_1E\ge\frac c2N$, and $4\ell_1(D_0-\ell_1E)\ge c^2/\varepsilon_2\ge F_1^2$ for small $\varepsilon_2$. If $E\le-\frac12\varepsilon_0N^2$, take $\ell_2=K_2/N$. By (\ref{m2}), and by $D_0\ge\frac c2N$ for $E\ge-\varepsilon_0N^2$, we have $D_0-\ell_2E\ge\frac{K_2}{2N}|E|\ge\frac14K_2\varepsilon_0N$ for $K_2$ large (depending on $\varepsilon_0$), and $4\ell_2(D_0-\ell_2E)\ge K_2^2\varepsilon_0\ge F_1^2$. So $\ell=(1-\chi_0)\ell_1+\chi_0\ell_2$ with $\chi_0=\chi_0(E/(\varepsilon_0N^2))$ has the required property everywhere. On $\supp(1-\chi_0)$ we have $\pt^2+V\le CN^2$; so all quantities are bounded in the scale there, in all directions of $\beta$ by (W5), and $\ell\in\bar S(N^{-1})$. (First $\varepsilon_2$ is chosen, then $\varepsilon_0$, then $K_2$, $C_1$.)
+
+\emph{(ii) $|\beta|<\rho_0$.} Here $c_u=0$, and $f$ does not depend on $\pt$. So $F=F_0+F_1\cdot\pb$ with $F_0,F_1$ functions of $(\alpha,\beta,\pa)$, and $H=E-|\pb|^2$ with $E=\pa^2+\tau-V$. The construction in (i) works with $\Pi=\pb\in\R^2$ and $F_2=0$, and $c_2=\ell$.
+
+\emph{(iii) $D$.} Here derivatives of $W$ across the channel must not occur in $c_2$. On a piece of $D$ we have $Y=e_i$, $\pt=p_b$, $\omega=5e^{-2b}$, and $f$ depends only on $(\alpha,b;\pa,p_b)$. Let $\Pi=p_{\mathsf y}$ be the momentum across the channel and $\mathcal V=e^{4\alpha}(W_1-W_2)\ge0$, $\mathcal V_2=e^{4\alpha}W_2\ge0$. By (\ref{WD}), with $\tau=5e^{4\alpha-2b}$,
+\begin{equation}\label{m4}
+\begin{aligned}
+H&=E_0-\mathcal V-\Pi^2,&\quad E_0&=\pa^2-p_b^2+\tfrac45\tau-e^{4\alpha-8b}-M,\\
+F&=a_0+a_1\mathcal V+a_2\mathcal V_2,&\quad a_1&=-4(\partial_{\pa}f+\partial_{p_b}f),\qquad a_2=-6\,\partial_{p_b}f\ge0 ,
+\end{aligned}
+\end{equation}
+where $a_0,a_1,a_2$ and $E_0$ are functions of $(\alpha,b;\pa,p_b)$ only. $\partial_{p_b}f\le0$, because $h$ is nondecreasing, $h_1'\ge0$, and $f_++K-f_->0$ where $h_1'\ne0$. In Section \ref{sec:f} only the following properties of $W$ were used on $D$: $U_1\ge0$, $G\ge0$, $G\ge4W$, (W4) with $|G|\le Cw$, and the relation (\ref{f1}). If we regard $\mathcal V\ge0$ as an independent variable and put $\mathcal V_2=0$, then
+\[
+U=\mathcal V-\tfrac45\tau+e^{4\alpha-8b},\qquad e^{4\alpha}G=4\mathcal V+8e^{4\alpha-2b}-8e^{4\alpha-8b},
+\]
+and all these properties hold. So the inequality $f'\le-cN$ of Proposition \ref{esc} holds for all formal states with $\mathcal V\ge0$, $\mathcal V_2=0$, $\Pi\in\R$ that are on shell. We use it for $(\mathcal V,\Pi^2)=(0,E_0)$ and $(E_0,0)$ if $E_0\ge0$, and for $(0,0)$ if $-\varepsilon_0N^2\le E_0\le0$:
+\begin{equation}\label{m5}
+a_0\ge cN,\quad a_0+a_1E_0\ge cN\quad(E_0\ge0),\qquad a_0\ge cN\quad(-\varepsilon_0N^2\le E_0\le0).
+\end{equation}
+Let $g$ be smooth with $\max(s,0)\le g(s)\le\max(s,0)+\varepsilon_3$ and
+\[
+c_2=\frac1N\bigl[g(-Na_1)+\varepsilon_3+K_3\,\chi_0(E_0/(\varepsilon_0N^2))\bigr].
+\]
+Then
+\begin{equation}\label{m6}
+F-c_2H=(a_0-c_2E_0)+(a_1+c_2)\,\mathcal V+a_2\mathcal V_2+c_2\Pi^2 ,
+\end{equation}
+and all four terms are nonnegative. For the first one: if $E_0\ge0$, then $E_0\le N^2$ and $a_0-c_2E_0\ge\min(a_0,a_0+a_1E_0)-2\varepsilon_3N\ge0$ for small $\varepsilon_3$. If $E_0<0$, then $-c_2E_0\ge0$, which with (\ref{m5}) settles $E_0\ge-\varepsilon_0N^2$; for smaller $E_0$ we have $|a_0|\le C(N+|E_0|/N)\le C(1+\varepsilon_0^{-1})|E_0|/N$ and $c_2\ge K_3/N$ with $K_3$ large. Since $a_1\in\bar S(N^{-1})$, and $p_b^2+e^{4\alpha-8b}+M\le CN^2$ where $\chi_0$ is not constant, $c_2\in\bar S(N^{-1})$, and it does not depend on $\mathsf y$.
+
+\emph{Combination.} Let $\zeta_l(\beta)$ be a partition of unity for the three regions and $\zeta(\xi)$ a function that is $1$ for $\xi\le-0.74$ and $0$ for $\xi\ge-0.71$. We take the corresponding convex combination of the functions $c_2$ constructed in (o)--(iii). In each region $F-c_2H$ is a polynomial in $\Pi$, resp.\ in $\pb$, with a nonnegative matrix. The coefficients are in the required classes, with respect to derivatives along the orbits: on $O$ this follows from (W5), and on $D$ the coefficient $R_{00}$ contains $\mathcal V$ and $\mathcal V_2$, which are multiplied by constants or bounded factors by $\partial_b$ and are at most $CV$. The terms $\mathcal V$ and $\mathcal V_2$ depend on $\mathsf y$, but no derivative in $\mathsf y$ is required.
+\end{proof}
+In the channels a zero-point energy $p_{\mathsf y}^2+\mathcal V>0$ is available. It is not needed: only $p_{\mathsf y}^2\ge0$ and $\mathcal V\ge0$ are used.
+
+\subsection{Proof of Theorems \ref{main} and \ref{matter}}
+\emph{Theorem \ref{main} and Theorem \ref{matter} (a).} We verify the assumptions of Proposition \ref{crit}. Let $\chi$ be the cut-off function of (\ref{BA}) and
+\[
+B_A=\chi(f/A)\ \text{ for }N\ge C_1,\qquad B_A=1-h_1(\Phi)\bigl(1-\chi((f_++K)/A)\bigr)\ \text{ for }N\le2C_1 .
+\]
+For $C_1\le N\le2C_1$ and large $A$ the definitions agree. If $\mu\ge-C'$, then $\mu$ is bounded by (\ref{mu}), $f_\pm$ are bounded, and both expressions are $1$. If $\mu\le-C'$ with $C'$ large, then $\tau\le1$ and $|\xi|>0.9$ for large $C_1$, so $h_1(\Phi)\in\{0,1\}$; for $h_1=1$ the expressions are the same, and for $h_1=0$ both are $1$, since $f_-$ is bounded. By Proposition \ref{esc} $B_A=0$ for $N\ge\Lambda_A$, and each derivative of $B_A$ contains a factor $1/A$ for $N\ge C_1$. For $N\le2C_1$ we have $f_+\le C-(1-\frac\delta2)\mu$, so $B_A$ is locally constant outside $G_A=\{\mu\le-\frac A2\}$ if $A$ is large. The function $\mu$ has a bounded gradient, so the neighbourhoods of $G_A$ are contained in $\{\mu\le-\frac A2+C\}$, and the norm of a fixed $v\in L^2$ on these sets tends to $0$. This proves (E1) and (E2). With $c_2$ from Lemma \ref{mult} put
+\[
+c_A=(1-\theta_1)\tfrac1A|\chi'(f/A)|\,c_2,\qquad\text{so that}\quad(1-\theta_1)B_A'-c_AH=\tfrac1A(1-\theta_1)|\chi'(f/A)|\,(F-c_2H).
+\]
+This is a nonnegative form of size $1/A$ by Lemma \ref{mult}. So (E3) holds, and $\Th$ is essentially self-adjoint.
+
+\emph{Theorem \ref{matter} (b).} Let $k>4$ be the largest exponent and $\mu_k$ its coefficient. For the whole potential $U_{\rm tot}=e^{4\alpha}W+M$ we have $W\ge-4$, hence for large $\alpha$
+\[
+U_{\rm tot}\ge\tfrac12\mu_ke^{k\alpha},\qquad \partial_\alpha U_{\rm tot}\le kU_{\rm tot}-(k-4)e^{4\alpha}W\le\bigl(k+Ce^{-(k-4)\alpha}\bigr)U_{\rm tot}.
+\]
+By Theorem 3 of \cite{C1} both deficiency indices are infinite: there it is shown that this follows from $U\ge ce^{kt}$ and $\partial_tU\le(k+\varepsilon(t))U$ for large $t$, with $\varepsilon$ integrable. \qed
+
+\section{Where the argument stops}\label{sec:stop}
+A proof of uniqueness must fail for models in which the extension is not unique. It is instructive to see at which line this happens.
+
+\smallskip\noindent\textbf{Type VIII, $\Lambda=0$.} For $n=(1,1,-1)$ consider the channel in which the scale factors of the two equal signs are large. There
+\[
+W=2e^{4b}(\cosh4d-1)+4e^{-2b}\cosh2d+e^{-8b},\qquad \partial_bW=-8e^{-2b}-8e^{-8b}<0\quad\text{at }d=0 .
+\]
+So (W2) is false: $W>0$ and $G\approx-2W$. In Section \ref{sec:f} this destroys the estimate for rising universes. At $P=0$, on the axis of the channel, (\ref{r0}) gives $\mathsf E=-\kappa G_U\approx2\kappa>0$ instead of $\mathsf E\le-4\kappa$. No other choice of $f$ can help, since the classical motion is not complete \cite{C1}.
+
+\smallskip\noindent\textbf{$\Lambda>0$.} The potential contains $\lambda e^{6\alpha}$, $\lambda>0$. This corresponds to $k=6$ in $M$, that is $\mathsf d=-2$ in (\ref{M}). For $P=0$, $U=0$, $M=1$ and large $\alpha$ the term $G_U$ is small, and $\mathsf E$ is close to $-\mathsf q=2>0$: the momentum grows like $e^{3\alpha}$, faster than the rate $e^{2\alpha}$ in $f_+$. If one replaces $2$ by $3$ in $f_+$, it no longer tends to infinity with $N$, and Proposition \ref{esc} loses its last statement. The same happens for all $k>4$, in accordance with Theorem \ref{matter} (b).
+
+\smallskip\noindent\textbf{A fluid as clock.} With a fluid $p=w\rho$, $w<1$, as clock a deficiency vector solves $(\Th+\nu^2)v=ze^{s\alpha}v$ with $s=3(1-w)>0$ and an ordering constant $\nu$, and only $e^{s\alpha/2}v$ is square integrable \cite{C1}. The operator is not of the form (\ref{gen}), and the proof of Proposition \ref{crit} stops: in Step 1 and in the terms with $\theta_1$ the norm of $v$ without the weight occurs, and it need not be finite for $\alpha\to-\infty$. In the classical motion $\alpha'=2e^{-s\alpha}\pa$, so a collapsing universe reaches the bang in a finite time of this clock.
+
+\smallskip\noindent\textbf{The borderline $w=-1/3$.} For $k=4$ the matter term is a multiple of $e^{4\alpha}$, so that $W$ is replaced by $W+\mu$ with a constant $\mu>0$. In the channels $W+\mu\to\mu$, and $G$ is much smaller than $W+\mu$. The axis of a channel is then a place where $\log\pa$ rises at the critical rate, and (\ref{r1}) fails. For $\mu>4$ the potential is positive and at least $ce^{4\alpha}$, and Theorem 3 of \cite{C1} gives infinite indices. For small $\mu>0$ we do not know the answer.
+
+\smallskip\noindent\textbf{The zero-point energy.} Near the axis of a channel $U\approx48\,e^{4(\alpha+b)}\mathsf y^2-4e^{4\alpha-2b}$. The ground state energy of the motion across the channel is $4\sqrt3\,e^{2(\alpha+b)}$. If this were all, Simon's mechanism \cite{Si} would close the channel. But the sum $4\sqrt3\,e^{2(\alpha+b)}-4e^{4\alpha-2b}$ is negative and unbounded below for $b<\frac\alpha2-\mathrm{const}$. The universe does not leave through this region for another reason: the covector $4\alpha-2b$ is timelike and its coefficient is negative, so the well turns the universe back towards the bang.
+
+\smallskip\noindent\textbf{Classical and quantum completeness.} The existence of $f$ implies that classical orbits do not run away to infinite momentum. The converse does not hold, and completeness alone does not imply essential self-adjointness \cite{RR,Ka,C2}. The difference lies in the last statement of Proposition \ref{esc} and in (W5): $f$ and the potential vary slowly along the orbits of $Y$ in the scale given by the momentum.
+
+\section{What this means and what it does not}\label{sec:mean}
+\textbf{One evolution.} For the mixmaster universe with a massless scalar field as clock and without cosmological constant, the constraint (\ref{wdw}), written down for smooth functions of compact support, already contains the complete evolution. If a wave packet is sent towards the bang or towards large volume, nothing gets lost and nothing has to be prescribed there. The same holds with ordinary matter, $-1/3<w\le1$, and for all models of Table \ref{tab} with $\Lambda<0$.
+
+\textbf{Why type IX and type VIII differ.} In both models the anisotropy bounces in a potential with three channels. In type IX the spatial curvature turns every expanding universe back; this is the closed-universe recollapse, which Lin and Wald proved for the classical model \cite{LW}. The estimates of Section \ref{sec:f} are a uniform version of this for high momentum. In type VIII the volume can become infinite at a finite value of the scalar field, and the constraint does not say what happens then. The threshold $w=-1/3$ for additional matter is the one known from isotropic universes: matter with $w>-1/3$ dilutes faster than curvature.
+
+\textbf{Uniqueness is not the absence of a singularity.} Theorem \ref{main} says that the evolution is determined. It does not say that the universe avoids the bang. In type I the evolution is unique as well, and wave packets run into $\alpha\to-\infty$. Ashtekar, Tate and Uggla stressed for several homogeneous models that singularities may persist although the evolution is unitary \cite{ATU}.
+
+\textbf{Limits.}
+\begin{itemize}\itemsep1pt
+\item The models are homogeneous, with diagonal metrics. Nothing is proved about models with infinitely many degrees of freedom, in particular not about the conjecture of Belinskii, Khalatnikov and Lifshitz.
+\item The clock is a massless scalar field, the lapse is proportional to $e^{3\alpha}$, and the ordering is that of the Laplace--Beltrami operator. For another lapse the operator changes by more than a bounded function, and our theorems do not apply. With a fluid $p=w\rho$, $w<1$, as clock both deficiency indices are infinite for all six types and the usual orderings \cite{C1}.
+\item We use the Wheeler--DeWitt form of the constraint. In loop quantum cosmology $\Th$ is replaced by a difference operator \cite{WE}, which is not studied here.
+\item We prove nothing about the spectrum of $\Th$, about the form of the evolution near the bang or about chaos.
+\end{itemize}
+
+\textbf{Open questions.} (1) The borderline $w=-1/3$ in Theorem \ref{matter}. (2) Homogeneous models from supergravity in higher dimensions. There the potential has many walls, some with timelike exponents \cite{KKN}. The argument needs a vector field $Y$ that points into all walls and a favourable sign of the terms that remain in the channels. (3) Several coupled mixmaster points, as in models of the generic singularity. (4) The spectrum of the operator of Theorem \ref{main}.
+
+\section*{Program and assistance}
+The proofs are by hand and do not use a computer. The program \texttt{programs/checks.py} at\\ \url{https://github.com/arhancanli/quantavane-quantum-mixmaster} (Python, standard library only) checks with exact rational arithmetic algebraic parts of Sections \ref{sec:neg}--\ref{sec:stop}: the formulas for $W$ and $G$, the equations of motion (\ref{n1}), (\ref{n3}), (\ref{f2}), (\ref{f3}) and (\ref{g1}), the decompositions (\ref{n5}), (\ref{m3}), (\ref{m6}), and the polynomial inequalities of Section \ref{sec:f} by Bernstein coefficients. It contains controls, wrong versions that it has to reject, among them the potential of type VIII and matter with $k>4$. Sections \ref{sec:calc} and \ref{sec:prop} are not checked by a program.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{ATU} A.~Ashtekar, R.~S.~Tate, C.~Uggla, Minisuperspaces: observables and quantization, Int.\ J.\ Mod.\ Phys.\ D 2 (1993) 15, arXiv:gr-qc/9302027.
+\bibitem{Bae} J.~H.~Bae, Mixmaster revisited: wormhole solutions to the Bianchi IX Wheeler--DeWitt equation using the Euclidean-signature semi-classical method, Class.\ Quantum Grav.\ 32 (2015) 075006, arXiv:1406.0483.
+\bibitem{BKL} V.~A.~Belinskii, I.~M.~Khalatnikov, E.~M.~Lifshitz, Oscillatory approach to a singular point in the relativistic cosmology, Adv.\ Phys.\ 19 (1970) 525--573.
+\bibitem{BCGM} H.~Bergeron, E.~Czuchry, J.-P.~Gazeau, P.~Ma{\l}kiewicz, Spectral properties of the quantum mixmaster universe, Phys.\ Rev.\ D 96 (2017) 043521, arXiv:1703.08462.
+\bibitem{Be} B.~K.~Berger, Quantum chaos in the mixmaster universe, Phys.\ Rev.\ D 39 (1989) 2426.
+\bibitem{C1} A.~Canli, When does a homogeneous quantum universe have exactly one evolution?, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-unique-quantum-cosmology}.
+\bibitem{C2} A.~Canli, Classical and quantum completeness on closed manifolds: neither implies the other, preprint, version 2.0, 2026, \url{https://github.com/arhancanli/quantavane-classical-quantum-completeness}.
+\bibitem{CL} Y.~Colin de Verdi\`ere, C.~Le Bihan, On essential-selfadjointness of differential operators on closed manifolds, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) 31 (2022) 1287--1302, arXiv:2004.06937.
+\bibitem{DHY} M.~De Clerck, S.~A.~Hartnoll, M.~Yang, Wheeler--DeWitt wavefunctions for 5d BKL dynamics, automorphic $L$-functions and complex primon gases, J.\ High Energy Phys.\ 11 (2025) 160, arXiv:2507.08788.
+\bibitem{FL} W.~G.~Faris, R.~B.~Lavine, Commutators and self-adjointness of Hamiltonian operators, Commun.\ Math.\ Phys.\ 35 (1974) 39--48.
+\bibitem{FP} J.~Feinberg, Y.~Peleg, Self-adjoint Wheeler--DeWitt operators, the problem of time and the wave function of the universe, Phys.\ Rev.\ D 52 (1995) 1988, arXiv:hep-th/9503073.
+\bibitem{Ho} L.~H\"ormander, The Analysis of Linear Partial Differential Operators III, Springer 1985.
+\bibitem{JMS} Q.~Jia, M.~Molodyk, E.~Sussman, The essential self-adjointness of the wave operator on radiative spacetimes, Commun.\ Math.\ Phys.\ 407 (2026) 36, arXiv:2412.03828.
+\bibitem{Ka} W.~Kami\'nski, Non-self-adjointness of the Klein--Gordon operator on a globally hyperbolic and geodesically complete manifold: an example, Ann.\ Henri Poincar\'e 23 (2022) 4409--4427, arXiv:1904.03691.
+\bibitem{KKN} A.~Kleinschmidt, M.~Koehn, H.~Nicolai, Supersymmetric quantum cosmological billiards, Phys.\ Rev.\ D 80 (2009) 061701, arXiv:0907.3048.
+\bibitem{Ko} M.~Koehn, Relativistic wavepackets in classically chaotic quantum cosmological billiards, Phys.\ Rev.\ D 85 (2012) 063501, arXiv:1107.6023.
+\bibitem{LW} X.-F.~Lin, R.~M.~Wald, Proof of the closed-universe-recollapse conjecture for diagonal Bianchi type-IX cosmologies, Phys.\ Rev.\ D 40 (1989) 3280; for general Bianchi type-IX cosmologies, Phys.\ Rev.\ D 41 (1990) 2444.
+\bibitem{MiP} C.~W.~Misner, Mixmaster universe, Phys.\ Rev.\ Lett.\ 22 (1969) 1071--1074.
+\bibitem{Mi} C.~W.~Misner, Quantum cosmology. I, Phys.\ Rev.\ 186 (1969) 1319.
+\bibitem{MR} V.~Moncrief, M.~P.~Ryan, Amplitude-real-phase exact solutions for quantum mixmaster universes, Phys.\ Rev.\ D 44 (1991) 2375.
+\bibitem{Mo} E.~Mourre, Absence of singular continuous spectrum for certain self-adjoint operators, Commun.\ Math.\ Phys.\ 78 (1981) 391--408.
+\bibitem{NT0} S.~Nakamura, K.~Taira, Essential self-adjointness of real principal type operators, Ann.\ Henri Lebesgue 4 (2021) 1035--1059.
+\bibitem{NT1} S.~Nakamura, K.~Taira, Essential self-adjointness of Klein--Gordon type operators on asymptotically static, Cauchy-compact spacetimes, Commun.\ Math.\ Phys.\ 398 (2023) 1153--1169, arXiv:2203.00178.
+\bibitem{NT2} S.~Nakamura, K.~Taira, A remark on the essential self-adjointness for Klein--Gordon-type operators, Ann.\ Henri Poincar\'e 24 (2023) 2587--2605, arXiv:2202.13499.
+\bibitem{Ne} E.~Nelson, Time-ordered operator products of sharp-time quadratic forms, J.\ Funct.\ Anal.\ 11 (1972) 211--219.
+\bibitem{PB} S.~Pal, N.~Banerjee, Anisotropic models are unitary: a rejuvenation of standard quantum cosmology, J.\ Math.\ Phys.\ 57 (2016) 122502, arXiv:1601.00460.
+\bibitem{PA} T.~Paw{\l}owski, A.~Ashtekar, Positive cosmological constant in loop quantum cosmology, Phys.\ Rev.\ D 85 (2012) 064001, arXiv:1112.0360.
+\bibitem{RR} J.~Rauch, M.~Reed, Two examples illustrating the differences between classical and quantum mechanics, Commun.\ Math.\ Phys.\ 29 (1973) 105--111.
+\bibitem{Ry} M.~P.~Ryan, Hamiltonian Cosmology, Lecture Notes in Physics 13, Springer 1972.
+\bibitem{Si} B.~Simon, Some quantum operators with discrete spectrum but classically continuous spectrum, Ann.\ Phys.\ 146 (1983) 209--220.
+\bibitem{Va} A.~Vasy, Essential self-adjointness of the wave operator and the limiting absorption principle on Lorentzian scattering spaces, J.\ Spectr.\ Theory 10 (2020) 439--461, arXiv:1712.09650.
+\bibitem{WE} E.~Wilson-Ewing, Loop quantum cosmology of Bianchi type IX models, Phys.\ Rev.\ D 82 (2010) 043508, arXiv:1005.5565.
+\end{thebibliography}
+\end{document}
